@@ -3,6 +3,11 @@ PROJECT_NAME = $(EXTENSION_NAME)
 SCHEME_NAME_XCFRAMEWORK = AEPEdgeXCF
 TEST_APP_IOS_SCHEME = TestAppiOS
 TEST_APP_TVOS_SCHEME = TestApptvOS
+# Tests run from the SPM test project, which resolves AEPEdge, AEPCore, AEPEdgeIdentity,
+# AEPEdgeConsent and AEPTestUtils as local packages from sibling checkouts.
+TEST_PROJECT = TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj
+# Keep DerivedData outside of TCC-protected folders (e.g. ~/Documents) so the simulator can load test bundles.
+TEST_DERIVED_DATA ?= build/out
 
 CURR_DIR := ${CURDIR}
 IOS_SIMULATOR_ARCHIVE_PATH = $(CURR_DIR)/build/ios_simulator.xcarchive/Products/Library/Frameworks/
@@ -111,28 +116,32 @@ unit-test-ios:
 	@echo "### Unit Testing iOS"
 	@echo "######################################################################"
 	rm -rf build/reports/iosUnitResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "UnitTests" -destination $(IOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/iosUnitResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "UnitTests" -destination $(IOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/iosUnitResults.xcresult -enableCodeCoverage YES
 
 functional-test-ios:
 	@echo "######################################################################"
 	@echo "### Functional Testing iOS"
 	@echo "######################################################################"
 	rm -rf build/reports/iosFunctionalResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "FunctionalTests" -destination $(IOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/iosFunctionalResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "FunctionalTests" -destination $(IOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/iosFunctionalResults.xcresult -enableCodeCoverage YES
 
 unit-test-tvos:
 	@echo "######################################################################"
 	@echo "### Unit Testing tvOS"
 	@echo "######################################################################"
 	rm -rf build/reports/tvosUnitResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "UnitTests" -destination $(TVOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/tvosUnitResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "UnitTests" -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/tvosUnitResults.xcresult -enableCodeCoverage YES
 
 functional-test-tvos:
 	@echo "######################################################################"
 	@echo "### Functional Testing tvOS"
 	@echo "######################################################################"
 	rm -rf build/reports/tvosFunctionalResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "FunctionalTests" -destination $(TVOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/tvosFunctionalResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "FunctionalTests" -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/tvosFunctionalResults.xcresult -enableCodeCoverage YES
+
+# Verifies Package.swift ships no test code and every test file is in the SPM test project.
+check-test-setup:
+	(sh ./Script/check-test-setup.sh)
 
 # CI alias for build and test workflow
 integration-test-ios: upstream-integration-test-ios
@@ -142,7 +151,7 @@ integration-test-ios: upstream-integration-test-ios
 # make upstream-integration-test-ios MOBILE_PROPERTY_ID=<property_id> EDGE_LOCATION_HINT=<location_hint>
 # If MOBILE_PROPERTY_ID is not specified, test target will use its default value.
 .SILENT: upstream-integration-test-ios # Silences Makefile's automatic echo of commands
-upstream-integration-test-ios: pod-install; \
+upstream-integration-test-ios: \
 	if [ -z "$$EDGE_ENVIRONMENT" ]; then \
 		echo ''; \
 		echo '-------------------------- WARNING -------------------------------'; \
@@ -151,13 +160,12 @@ upstream-integration-test-ios: pod-install; \
 		echo ''; \
 	fi; \
 	xcodebuild test \
-	-workspace $(PROJECT_NAME).xcworkspace \
+	-project $(TEST_PROJECT) \
 	-scheme UpstreamIntegrationTests \
 	-destination $(IOS_DESTINATION) \
-	-derivedDataPath build/out \
+	-derivedDataPath $(TEST_DERIVED_DATA) \
 	-resultBundlePath build/reports/iosIntegrationUpstreamResults.xcresult \
 	-enableCodeCoverage YES \
-	ADB_SKIP_LINT=YES \
 	TAGS_MOBILE_PROPERTY_ID=$(TAGS_MOBILE_PROPERTY_ID) \
 	EDGE_LOCATION_HINT=$(EDGE_LOCATION_HINT)
 

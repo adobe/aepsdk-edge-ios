@@ -1,0 +1,15 @@
+{
+  "originHash" : "a626217d987ee5587c5a5fb0fd55359fe75516f6222db43eeeeb728c4596b0a0",
+  "pins" : [
+    {
+      "identity" : "aepsdk-rulesengine-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-rulesengine-ios.git",
+      "state" : {
+        "revision" : "514d2b3787c545bfa6749ffce5dd3e6f560c9319",
+        "version" : "5.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

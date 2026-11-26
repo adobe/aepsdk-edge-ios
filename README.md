@@ -119,6 +119,14 @@ To run all test suites from the command line, use the following command:
 make test
 ```
 
+Tests run from the Swift Package Manager test project `TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj` (no `pod install` needed). It resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity`, `AEPEdgeConsent` and the test-only `AEPTestUtils` package as local packages, so check out these repositories next to this one using their repository names:
+
+```
+aepsdk-core-ios/  aepsdk-edge-ios/  aepsdk-edgeconsent-ios/  aepsdk-edgeidentity-ios/  aepsdk-testutils-ios/
+```
+
+`AEPTestUtils` is never a dependency of `Package.swift`; run `make check-test-setup` to verify the test setup. If the repository lives in a privacy-protected folder (for example `~/Documents`), pass a DerivedData path outside of it, for example `make test TEST_DERIVED_DATA=~/Library/Developer/Xcode/DerivedData/AEPEdgeSPMTests`.
+
 ### Code style
 
 This project uses [SwiftLint](https://github.com/realm/SwiftLint) to check and enforce Swift style and conventions. Style checks are automatically applied when the project is built from Xcode.
