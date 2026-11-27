@@ -1,6 +1,5 @@
 # Adobe Experience Platform Edge Network Mobile Extension
 
-[![CocoaPods](https://img.shields.io/github/v/release/adobe/aepsdk-edge-ios?label=CocoaPods&logo=apple&logoColor=white&color=orange)](https://cocoapods.org/pods/AEPEdge)
 [![SPM](https://img.shields.io/github/v/release/adobe/aepsdk-edge-ios?label=SPM&logo=apple&logoColor=white&color=orange)](https://github.com/adobe/aepsdk-edge-ios/releases)
 [![CircleCI](https://img.shields.io/circleci/project/github/adobe/aepsdk-edge-ios/main.svg?label=Build&logo=circleci)](https://circleci.com/gh/adobe/workflows/aepsdk-edge-ios)
 [![Code Coverage](https://img.shields.io/codecov/c/github/adobe/aepsdk-edge-ios/main.svg?label=Coverage&logo=codecov)](https://codecov.io/gh/adobe/aepsdk-edge-ios/branch/main)
@@ -20,34 +19,6 @@ For more details, see the [Adobe Experience Platform Edge Network](https://devel
 ## Installation
 
 The following installation options are currently supported:
-
-### CocoaPods
-
-Refer to the [CocoaPods documentation](https://guides.cocoapods.org/using/using-cocoapods.html) for more details.
-
-```ruby
-# Podfile
-use_frameworks!
-
-# For app development, include all of the following dependencies
-target 'YOUR_TARGET_NAME' do
-  pod 'AEPCore'
-  pod 'AEPEdge'
-  pod 'AEPEdgeIdentity'
-end
-
-# For extension development, include AEPCore, AEPEdge, and their dependencies
-target 'YOUR_TARGET_NAME' do
-  pod 'AEPCore'
-  pod 'AEPEdge'
-end
-```
-
-Replace `YOUR_TARGET_NAME` in the `Podfile`, and then, in the Podfile directory, run:
-
-```shell
-$ pod install
-```
 
 ### Swift Package Manager
 
@@ -89,23 +60,21 @@ make archive
 
 The generated xcframework will be located in the `build` folder. Drag and drop the `.xcframeworks` into the app target in Xcode.
 
+`AEPEdge.xcframework` links `AEPCore`, `AEPServices` and `AEPRulesEngine` dynamically and does not embed them; add the matching core XCFrameworks from the [aepsdk-core-ios releases](https://github.com/adobe/aepsdk-core-ios/releases) to the app as well.
+
 ## Development
 
-To set up the environment after cloning or downloading the project for the first time, run the following command from the root directory:
+The `AEPEdge` framework target in `AEPEdge.xcodeproj` (used by `make archive` to build `AEPEdge.xcframework`) compiles and links against the released core XCFrameworks. To download them after cloning the project, run the following command from the root directory:
 
 ```shell
-make pod-install
+make setup-deps
 ```
 
-To update the environment, use the following command:
+This downloads `AEPCore`, `AEPServices` and `AEPRulesEngine` from the [aepsdk-core-ios release](https://github.com/adobe/aepsdk-core-ios/releases) pinned by `AEPCORE_VERSION` in the `Makefile` into the git-ignored `.deps` folder. `make archive`, `make open` and the other framework build targets run it automatically. To use another core release, pass the version, for example `make setup-deps AEPCORE_VERSION=5.13.0`.
 
-```shell
-make pod-update
-```
+### Open the Xcode project
 
-### Open the Xcode workspace
-
-To open the workspace in Xcode, run the following command from the root directory of the repository:
+To open the project in Xcode, run the following command from the root directory of the repository:
 
 ```shell
 make open
@@ -113,7 +82,7 @@ make open
 
 ### Sample apps
 
-The `TestAppiOS` and `TestApptvOS` sample apps live in the Swift Package Manager project `TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj` (no `pod install` needed). Like the test project, it resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity` and `AEPEdgeConsent` from sibling checkouts (see below); `TestAppiOS` also uses the remote `AEPAssurance` package. To open it, or to build both apps, run:
+The `TestAppiOS` and `TestApptvOS` sample apps live in the Swift Package Manager project `TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj`. Like the test project, it resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity` and `AEPEdgeConsent` from sibling checkouts (see below); `TestAppiOS` also uses the remote `AEPAssurance` package. To open it, or to build both apps, run:
 
 ```shell
 make open-app
@@ -128,7 +97,7 @@ To run all test suites from the command line, use the following command:
 make test
 ```
 
-Tests run from the Swift Package Manager test project `TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj` (no `pod install` needed). It resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity`, `AEPEdgeConsent` and the test-only `AEPTestUtils` package as local packages, so check out these repositories next to this one using their repository names:
+Tests run from the Swift Package Manager test project `TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj`. It resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity`, `AEPEdgeConsent` and the test-only `AEPTestUtils` package as local packages, so check out these repositories next to this one using their repository names:
 
 ```
 aepsdk-core-ios/  aepsdk-edge-ios/  aepsdk-edgeconsent-ios/  aepsdk-edgeidentity-ios/  aepsdk-testutils-ios/
@@ -138,7 +107,7 @@ aepsdk-core-ios/  aepsdk-edge-ios/  aepsdk-edgeconsent-ios/  aepsdk-edgeidentity
 
 ### Code style
 
-This project uses [SwiftLint](https://github.com/realm/SwiftLint) to check and enforce Swift style and conventions. Style checks are automatically applied when the project is built from Xcode.
+This project uses [SwiftLint](https://github.com/realm/SwiftLint) to check and enforce Swift style and conventions. Install it with [Homebrew](https://brew.sh) (`brew install swiftlint`); `make lint`, `make lint-autocorrect`, the Xcode build phase and the pre-commit hook use the `swiftlint` found on your `PATH`. Style checks are automatically applied when the `AEPEdge` target is built from Xcode; if SwiftLint is not installed, the build shows a warning instead.
 
 To install the required tools and enable the Git pre-commit hook for automatic style correction on each commit, update the project's Git config `core.hooksPath` by running:
 
