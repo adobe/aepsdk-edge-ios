@@ -193,6 +193,14 @@ lint-autocorrect:
 lint:
 	swiftlint lint Sources TestApps
 
+# CocoaPods is no longer supported. These no-op targets remain only because the shared
+# adobe/aepsdk-commons workflows (ios-setup-dependencies-action, ios-release.yml) still call them.
+ci-pod-install:
+	@echo "CocoaPods is no longer supported; skipping pod install."
+
+test-podspec:
+	@echo "CocoaPods is no longer supported; skipping podspec verification."
+
 test-SPM-integration:
 	sh ./Script/test-SPM.sh
 

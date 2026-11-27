@@ -34,5 +34,6 @@ jobs:
     with:
       tag: ${{ github.event.inputs.tag }}
       create-github-release: ${{ github.event.inputs.create-github-release == 'true' && 'AEPEdge' || '' }}
+      pod-publish-extensions: '' # CocoaPods is no longer supported
       version-validation-paths: AEPEdge.xcodeproj/project.pbxproj, Sources/EdgeConstants.swift,
     secrets: inherit
