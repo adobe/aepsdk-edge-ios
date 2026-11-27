@@ -3,6 +3,9 @@ PROJECT_NAME = $(EXTENSION_NAME)
 SCHEME_NAME_XCFRAMEWORK = AEPEdgeXCF
 TEST_APP_IOS_SCHEME = TestAppiOS
 TEST_APP_TVOS_SCHEME = TestApptvOS
+# The sample apps live in an SPM-only project that resolves AEPEdge, AEPCore, AEPEdgeIdentity and
+# AEPEdgeConsent as local packages from sibling checkouts (AEPAssurance comes from its remote package).
+TEST_APP_PROJECT = TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj
 # Tests run from the SPM test project, which resolves AEPEdge, AEPCore, AEPEdgeIdentity,
 # AEPEdgeConsent and AEPTestUtils as local packages from sibling checkouts.
 TEST_PROJECT = TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj
@@ -98,16 +101,19 @@ zip:
 	cd build && zip -r -X $(PROJECT_NAME).xcframework.zip $(PROJECT_NAME).xcframework/
 	swift package compute-checksum build/$(PROJECT_NAME).xcframework.zip
 
-build-app: setup
+open-app:
+	open $(TEST_APP_PROJECT)
+
+build-app:
 	@echo "######################################################################"
 	@echo "### Building $(TEST_APP_IOS_SCHEME)"
 	@echo "######################################################################"
-	xcodebuild clean build -workspace $(PROJECT_NAME).xcworkspace -scheme $(TEST_APP_IOS_SCHEME) -destination 'generic/platform=iOS Simulator'
+	xcodebuild clean build -project $(TEST_APP_PROJECT) -scheme $(TEST_APP_IOS_SCHEME) -destination 'generic/platform=iOS Simulator'
 
 	@echo "######################################################################"
 	@echo "### Building $(TEST_APP_TVOS_SCHEME)"
 	@echo "######################################################################"
-	xcodebuild clean build -workspace $(PROJECT_NAME).xcworkspace -scheme $(TEST_APP_TVOS_SCHEME) -destination 'generic/platform=tvOS Simulator'
+	xcodebuild clean build -project $(TEST_APP_PROJECT) -scheme $(TEST_APP_TVOS_SCHEME) -destination 'generic/platform=tvOS Simulator'
 
 test: unit-test-ios functional-test-ios unit-test-tvos functional-test-tvos
 

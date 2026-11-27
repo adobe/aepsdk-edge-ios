@@ -111,6 +111,15 @@ To open the workspace in Xcode, run the following command from the root director
 make open
 ```
 
+### Sample apps
+
+The `TestAppiOS` and `TestApptvOS` sample apps live in the Swift Package Manager project `TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj` (no `pod install` needed). Like the test project, it resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity` and `AEPEdgeConsent` from sibling checkouts (see below); `TestAppiOS` also uses the remote `AEPAssurance` package. To open it, or to build both apps, run:
+
+```shell
+make open-app
+make build-app
+```
+
 ### Command line integration
 
 To run all test suites from the command line, use the following command:

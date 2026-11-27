@@ -1,7 +1,4 @@
 PODS:
-  - AEPAssurance (5.0.3):
-    - AEPCore (< 6.0.0, >= 5.0.0)
-    - AEPServices (< 6.0.0, >= 5.0.0)
   - AEPCore (5.13.0):
     - AEPRulesEngine (< 6.0.0, >= 5.0.0)
     - AEPServices (< 6.0.0, >= 5.13.0)
@@ -21,7 +18,6 @@ PODS:
   - SwiftLint (0.52.0)
 
 DEPENDENCIES:
-  - AEPAssurance
   - AEPCore
   - AEPEdge (from `./AEPEdge.podspec`)
   - AEPEdgeConsent
@@ -31,7 +27,6 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
-    - AEPAssurance
     - AEPCore
     - AEPEdgeConsent
     - AEPEdgeIdentity
@@ -52,7 +47,6 @@ CHECKOUT OPTIONS:
     :tag: testutils-5.6.0
 
 SPEC CHECKSUMS:
-  AEPAssurance: 3ab00d47a40bc6c6cb2000689e0dcfa595cda250
   AEPCore: 13541c6cd72488506a3fda85a5e1288759f09336
   AEPEdge: 2243ebfbd3f7bd88464a8caddd626634c642a292
   AEPEdgeConsent: b5a54985b79ee0222b1f1fc4b0859f8b8afed07a
@@ -62,6 +56,6 @@ SPEC CHECKSUMS:
   AEPTestUtils: 2bbed995c8974f6f6d92058db88d6cd2e4a7f869
   SwiftLint: 13280e21cdda6786ad908dc6e416afe5acd1fcb7
 
-PODFILE CHECKSUM: 36aa15c92787a4e5ae2af17173c30bab00d9c2c5
+PODFILE CHECKSUM: 88320af94970df44bf7789fc8d771d1c130e68af
 
 COCOAPODS: 1.17.0

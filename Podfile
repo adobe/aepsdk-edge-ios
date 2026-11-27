@@ -40,17 +40,6 @@ target 'FunctionalTests' do
   pod 'AEPTestUtils', :git => 'https://github.com/adobe/aepsdk-core-ios.git', :tag => 'testutils-5.6.0'
 end
 
-target 'TestAppiOS' do
-  core_pods
-  edge_pods
-  pod 'AEPAssurance'
-end
-
-target 'TestApptvOS' do
-  core_pods
-  edge_pods
-end
-
 post_install do |pi|
   pi.pods_project.targets.each do |t|
     t.build_configurations.each do |bc|

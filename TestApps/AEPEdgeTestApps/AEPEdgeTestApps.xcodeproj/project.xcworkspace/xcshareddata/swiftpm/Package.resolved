@@ -1,0 +1,24 @@
+{
+  "originHash" : "79fb68ffd89a41c5558bf6f18a75aac70988aab6871a405470dbc946fb0be3c3",
+  "pins" : [
+    {
+      "identity" : "aepsdk-assurance-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-assurance-ios.git",
+      "state" : {
+        "revision" : "b8f0cc1aacc64b5ff7ec86460c5df7405b446044",
+        "version" : "5.0.3"
+      }
+    },
+    {
+      "identity" : "aepsdk-rulesengine-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-rulesengine-ios.git",
+      "state" : {
+        "revision" : "514d2b3787c545bfa6749ffce5dd3e6f560c9319",
+        "version" : "5.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}
