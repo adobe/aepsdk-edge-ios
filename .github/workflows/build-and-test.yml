@@ -22,10 +22,11 @@ jobs:
     # Switch to @gha-ios-5.4.0 once that release is tagged.
     uses: adobe/aepsdk-commons/.github/workflows/ios-spm-build-and-test.yml@ios-spm-support
     with:
-      ios-device-names: '["iPhone 15"]'
-      ios-versions: '["18.1"]'
+      # macos-15 runners have iOS/tvOS 18.5 simulators, not 18.1.
+      ios-device-names: '["iPhone 16"]'
+      ios-versions: '["18.5"]'
       tvos-device-names: '["Apple TV"]'
-      tvos-versions: '["18.1"]'
+      tvos-versions: '["18.5"]'
       run-validate: true
       run-test-ios-unit: true
       run-test-ios-functional: true
@@ -33,8 +34,7 @@ jobs:
       run-test-tvos-unit: true
       run-test-tvos-functional: true
       run-build-xcframework-spm-sample-apps: true
-      run-build-swift6: true
-      run-min-toolchain: true
+      # Swift 6 and minimum toolchain (Xcode 15.4) checks need Xcode versions GitHub runners do not have; CircleCI runs them.
       enable-codecov: true
       result-bundle-path: build/reports
     secrets: inherit
