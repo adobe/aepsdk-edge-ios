@@ -82,11 +82,11 @@ make open
 
 ### Sample apps
 
-The `TestAppiOS` and `TestApptvOS` sample apps live in the Swift Package Manager project `TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj`. Like the test project, it resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity` and `AEPEdgeConsent` from sibling checkouts (see below); `TestAppiOS` also uses the remote `AEPAssurance` package. To open it, or to build both apps, run:
+The `TestAppiOS` and `TestApptvOS` sample apps live in the Swift Package Manager project `TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj`. It uses this checkout of `AEPEdge` as a local package and fetches `AEPCore`, `AEPEdgeIdentity` and (for `TestAppiOS`) `AEPAssurance` from their GitHub repositories. To open it, or to build both apps, run:
 
 ```shell
 make open-app
-make build-app
+make build-sample-apps
 ```
 
 ### Command line integration
@@ -97,13 +97,9 @@ To run all test suites from the command line, use the following command:
 make test
 ```
 
-Tests run from the Swift Package Manager test project `TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj`. It resolves `AEPEdge`, `AEPCore`, `AEPEdgeIdentity`, `AEPEdgeConsent` and the test-only `AEPTestUtils` package as local packages, so check out these repositories next to this one using their repository names:
+Tests run from the Swift Package Manager test project `TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj`. It uses this checkout of `AEPEdge` as a local package and fetches `AEPCore`, `AEPEdgeIdentity` and the test-only `AEPTestUtils` package from their GitHub repositories; no sibling checkouts are needed. To try a local change in one of those packages, drag its folder into the open project in Xcode (local package override) and do not commit that change.
 
-```
-aepsdk-core-ios/  aepsdk-edge-ios/  aepsdk-edgeconsent-ios/  aepsdk-edgeidentity-ios/  aepsdk-testutils-ios/
-```
-
-`AEPTestUtils` is never a dependency of `Package.swift`; run `make check-test-setup` to verify the test setup. If the repository lives in a privacy-protected folder (for example `~/Documents`), pass a DerivedData path outside of it, for example `make test TEST_DERIVED_DATA=~/Library/Developer/Xcode/DerivedData/AEPEdgeSPMTests`.
+`AEPTestUtils` is never a dependency of `Package.swift`; run `make check-test-setup` to verify the test setup and that `AEPEdge.xcodeproj` compiles the same files as `Package.swift`. If the repository lives in a privacy-protected folder (for example `~/Documents`), pass a DerivedData path outside of it, for example `make test TEST_DERIVED_DATA=~/Library/Developer/Xcode/DerivedData/AEPEdgeSPMTests`.
 
 ### Code style
 
@@ -114,6 +110,10 @@ To install the required tools and enable the Git pre-commit hook for automatic s
 ```shell
 make setup-tools
 ```
+
+### Kept until aepsdk-commons is fixed
+
+The GitHub workflows (`build-and-test.yml`, `release.yml`, `update-versions.yml`, `upstream-integration-test.yml`) call the shared [aepsdk-commons](https://github.com/adobe/aepsdk-commons) workflows, which still run CocoaPods steps. Until those steps become optional, this repository keeps a stub `Gemfile` (for `bundle install`) and the no-op `make ci-pod-install` and `make test-podspec` targets. CocoaPods is not used anywhere else.
 
 ## Related Projects
 
