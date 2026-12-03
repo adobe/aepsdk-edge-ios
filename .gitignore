@@ -84,3 +84,10 @@ fastlane/test_output
 ## Prebuilt core XCFrameworks downloaded by `make setup-deps`
 .deps/
 
+
+## A library must not pin its consumers; projects keep their own Package.resolved
+/Package.resolved
+
+## Temporary packages created by Script/test-SPM.sh and Script/test-swift6-consumer.sh
+/TestProject/
+/Swift6Consumer/

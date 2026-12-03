@@ -18,14 +18,23 @@ on:
 jobs:
   build-and-test:
     name: "CI"
-    uses: adobe/aepsdk-commons/.github/workflows/ios-build-and-test.yml@gha-ios-5.3.0
+    # SPM-only workflow from aepsdk-commons PR #219 (branch ios-spm-support) while it is being tested.
+    # Switch to @gha-ios-5.4.0 once that release is tagged.
+    uses: adobe/aepsdk-commons/.github/workflows/ios-spm-build-and-test.yml@ios-spm-support
     with:
+      ios-device-names: '["iPhone 15"]'
+      ios-versions: '["18.1"]'
+      tvos-device-names: '["Apple TV"]'
+      tvos-versions: '["18.1"]'
+      run-validate: true
       run-test-ios-unit: true
       run-test-ios-functional: true
       run-test-ios-integration: true
       run-test-tvos-unit: true
       run-test-tvos-functional: true
-      run-build-xcframework-and-app: true
+      run-build-xcframework-spm-sample-apps: true
+      run-swift6: true
+      run-min-toolchain: true
       enable-codecov: true
       result-bundle-path: build/reports
     secrets: inherit

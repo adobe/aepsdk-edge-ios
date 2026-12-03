@@ -3,11 +3,11 @@ PROJECT_NAME = $(EXTENSION_NAME)
 SCHEME_NAME_XCFRAMEWORK = AEPEdgeXCF
 TEST_APP_IOS_SCHEME = TestAppiOS
 TEST_APP_TVOS_SCHEME = TestApptvOS
-# The sample apps live in an SPM-only project that resolves AEPEdge, AEPCore, AEPEdgeIdentity and
-# AEPEdgeConsent as local packages from sibling checkouts (AEPAssurance comes from its remote package).
+# The sample apps live in an SPM-only project: AEPEdge is the local package, AEPCore, AEPEdgeIdentity
+# and AEPAssurance come from their remote packages.
 TEST_APP_PROJECT = TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj
-# Tests run from the SPM test project, which resolves AEPEdge, AEPCore, AEPEdgeIdentity,
-# AEPEdgeConsent and AEPTestUtils as local packages from sibling checkouts.
+# Tests run from the SPM test project: AEPEdge is the local package, AEPCore, AEPEdgeIdentity
+# and AEPTestUtils come from their remote packages.
 TEST_PROJECT = TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj
 # Keep DerivedData outside of TCC-protected folders (e.g. ~/Documents) so the simulator can load test bundles.
 TEST_DERIVED_DATA ?= build/out
@@ -87,10 +87,10 @@ _archive: clean setup-deps build-ios build-tvos
 	@echo "######################################################################"
 	@echo "### Generating iOS and tvOS Frameworks for $(PROJECT_NAME)"
 	@echo "######################################################################"
-	xcodebuild -create-xcframework -framework $(IOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(IOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(TVOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(TVOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(IOS_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(IOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(TVOS_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(TVOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM -output ./build/$(PROJECT_NAME).xcframework
+	xcodebuild -create-xcframework -framework "$(IOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(IOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(TVOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(TVOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(IOS_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(IOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(TVOS_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(TVOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" -output ./build/$(PROJECT_NAME).xcframework
 	
 build-ios: setup-deps
 	@echo "######################################################################"
@@ -112,6 +112,8 @@ zip:
 
 open-app:
 	open $(TEST_APP_PROJECT)
+
+build-sample-apps: build-app
 
 build-app:
 	@echo "######################################################################"
@@ -166,7 +168,7 @@ integration-test-ios: upstream-integration-test-ios
 # make upstream-integration-test-ios MOBILE_PROPERTY_ID=<property_id> EDGE_LOCATION_HINT=<location_hint>
 # If MOBILE_PROPERTY_ID is not specified, test target will use its default value.
 .SILENT: upstream-integration-test-ios # Silences Makefile's automatic echo of commands
-upstream-integration-test-ios: \
+upstream-integration-test-ios:
 	if [ -z "$$EDGE_ENVIRONMENT" ]; then \
 		echo ''; \
 		echo '-------------------------- WARNING -------------------------------'; \
@@ -174,6 +176,7 @@ upstream-integration-test-ios: \
 		echo '------------------------------------------------------------------'; \
 		echo ''; \
 	fi; \
+	rm -rf build/reports/iosIntegrationUpstreamResults.xcresult; \
 	xcodebuild test \
 	-project $(TEST_PROJECT) \
 	-scheme UpstreamIntegrationTests \
@@ -218,7 +221,8 @@ build-swift6: setup-deps
 test-swift6-consumer:
 	sh ./Script/test-swift6-consumer.sh
 
-# Compile-only build on the minimum supported toolchain (Xcode 15.3+/Swift 5.10).
-build-min-toolchain: setup-deps
-	xcodebuild build -project $(PROJECT_NAME).xcodeproj -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' ADB_SKIP_LINT=YES
-	xcodebuild build -project $(PROJECT_NAME).xcodeproj -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' ADB_SKIP_LINT=YES
+# Compile-only build of the package on the minimum supported toolchain (Xcode 15.3+/Swift 5.10).
+# Uses swift build because Xcode 15.4 cannot open project files written by newer Xcode versions.
+build-min-toolchain:
+	swift build --scratch-path build/min-toolchain-ios --sdk "$$(xcrun --sdk iphonesimulator --show-sdk-path)" --triple arm64-apple-ios15.0-simulator
+	swift build --scratch-path build/min-toolchain-tvos --sdk "$$(xcrun --sdk appletvsimulator --show-sdk-path)" --triple arm64-apple-tvos15.0-simulator
