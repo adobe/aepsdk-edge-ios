@@ -38,7 +38,7 @@ workflows:
       - build-xcframework-spm-sample-apps:
           requires:
             - validate-code
-      - swift6:
+      - build-swift6:
           requires:
             - validate-code
       - build-min-toolchain:
@@ -249,7 +249,7 @@ jobs:
   # keep their own declared language modes (matching a real Swift 6 app), so this
   # does not force unreleased dependencies into Swift 6. This continuously protects the
   # @Sendable / @preconcurrency boundary in the public completion-handler APIs.
-  swift6:
+  build-swift6:
     resource_class: m4pro.medium
     macos:
       xcode: 27.0.0
