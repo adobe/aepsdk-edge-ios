@@ -1,0 +1,60 @@
+{
+  "originHash" : "e24fcd4f9d0147f911aa3ae9862b0ecc6180455a792dc8c204d4c92ef759c247",
+  "pins" : [
+    {
+      "identity" : "aepsdk-assurance-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-assurance-ios.git",
+      "state" : {
+        "revision" : "b8f0cc1aacc64b5ff7ec86460c5df7405b446044",
+        "version" : "5.0.3"
+      }
+    },
+    {
+      "identity" : "aepsdk-core-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-core-ios.git",
+      "state" : {
+        "revision" : "5b81c6cb5a0c3c3894f99265a8653772d0cca175",
+        "version" : "5.13.0"
+      }
+    },
+    {
+      "identity" : "aepsdk-edge-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-edge-ios.git",
+      "state" : {
+        "revision" : "5ad516ee4fbc23cc84f62208db2fd16e6bfdbd0c",
+        "version" : "5.3.0"
+      }
+    },
+    {
+      "identity" : "aepsdk-edgeconsent-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-edgeconsent-ios.git",
+      "state" : {
+        "revision" : "92d246684e6d216c1e21b0a219a41c0d4c19e0a6",
+        "version" : "5.0.2"
+      }
+    },
+    {
+      "identity" : "aepsdk-edgeidentity-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-edgeidentity-ios.git",
+      "state" : {
+        "revision" : "d97f33c79a8bc5087c1b660ab4166115a6ed9c19",
+        "version" : "5.2.0"
+      }
+    },
+    {
+      "identity" : "aepsdk-rulesengine-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/adobe/aepsdk-rulesengine-ios.git",
+      "state" : {
+        "revision" : "514d2b3787c545bfa6749ffce5dd3e6f560c9319",
+        "version" : "5.0.0"
+      }
+    }
+  ],
+  "version" : 3
+}

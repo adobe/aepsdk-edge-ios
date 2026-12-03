@@ -35,7 +35,7 @@ workflows:
       - test-tvos-functional:
           requires:
             - validate-code
-      - build-xcframework-and-app:
+      - build-xcframework-spm-sample-apps:
           requires:
             - validate-code
       - build-swift6:
@@ -46,47 +46,6 @@ workflows:
             - validate-code
 
 commands:
-  install_dependencies:
-    steps:
-      - run:
-          name: Install XcodeGen
-          command: brew install xcodegen
-
-      - restore_cache:
-          name: Restore Gemfile cache
-          keys:
-            - gems-v1-{{ checksum "Gemfile.lock" }}
-            - gems-v1-
-
-      - run:
-          name: Configure Bundler
-          command: |
-            bundle config set path 'vendor/bundle'
-            bundle check || bundle install
-
-      - save_cache:
-          name: Save Gemfile cache
-          key: gems-v1-{{ checksum "Gemfile.lock" }}
-          paths:
-            - vendor/bundle
-
-      - restore_cache:
-          name: Restore CocoaPods cache
-          keys:
-            - pods-v1-{{ checksum "Podfile.lock" }}
-            - pods-v1-
-
-      - run:
-          name: Install CocoaPods
-          command: make ci-pod-install
-
-      - save_cache:
-          name: Save CocoaPods cache
-          key: pods-v1-{{ checksum "Podfile.lock" }}
-          paths:
-            - Pods
-            - ~/.cocoapods
-
   prestart_ios_simulator:
     steps:
       - macos/preboot-simulator:
@@ -160,10 +119,15 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
+      - run:
+          name: Install SwiftLint
+          command: brew list swiftlint || brew install swiftlint
       - run:
           name: Lint Source Code
           command: make lint
+      - run:
+          name: Test setup guard
+          command: make check-test-setup
 
   test-ios-unit:
     resource_class: m4pro.medium
@@ -176,7 +140,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - prestart_ios_simulator
       - run:
           name: Run Unit Tests (iOS)
@@ -196,7 +159,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - prestart_ios_simulator
       - run:
           name: Run Functional Tests (iOS)
@@ -216,7 +178,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - prestart_ios_simulator
       - run:
           name: Run Integration Tests (iOS)
@@ -236,7 +197,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - prestart_tvos_simulator
       - run:
           name: Run Unit Tests (tvOS)
@@ -256,7 +216,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - prestart_tvos_simulator
       - run:
           name: Run Functional Tests (tvOS)
@@ -265,20 +224,22 @@ jobs:
           path: build/reports/tvosFunctionalResults.xcresult
           flag: tvos-functional-tests
 
-  build-xcframework-and-app:
+  build-xcframework-spm-sample-apps:
     resource_class: m4pro.medium
     macos:
       xcode: 27.0.0
 
     steps:
       - checkout
-      - install_dependencies
       - run:
           name: Build XCFramework
           command: make archive
       - run:
-          name: Build Test App
-          command: make build-app
+          name: SPM consumer
+          command: make test-SPM-integration
+      - run:
+          name: Build sample apps
+          command: make build-sample-apps
 
   # Swift 6 language-mode coverage. Selecting Xcode 27 does not select Swift 6
   # mode (checked-in targets are SWIFT_VERSION = 5.0), so this lane builds the
@@ -287,9 +248,7 @@ jobs:
   # completion-handler APIs with plain closures from @MainActor code. Dependencies
   # keep their own declared language modes (matching a real Swift 6 app), so this
   # does not force unreleased dependencies into Swift 6. This continuously protects the
-  # @Sendable / @preconcurrency boundary this PR adds.
-  # The full Swift 6 consumer *runtime* probe lands with the dependency-minimum
-  # bump, once the fixed @Sendable AEPCore / AEPEdgeIdentity releases are published.
+  # @Sendable / @preconcurrency boundary in the public completion-handler APIs.
   build-swift6:
     resource_class: m4pro.medium
     macos:
@@ -297,7 +256,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - run:
           name: Build AEPEdge in Swift 6 language mode (dependencies keep their modes)
           command: make build-swift6
@@ -316,7 +274,6 @@ jobs:
 
     steps:
       - checkout
-      - install_dependencies
       - run:
-          name: Build SDK on minimum supported toolchain (Xcode 15.4 / Swift 5.10)
+          name: Build package on minimum supported toolchain (Xcode 15.4 / Swift 5.10)
           command: make build-min-toolchain

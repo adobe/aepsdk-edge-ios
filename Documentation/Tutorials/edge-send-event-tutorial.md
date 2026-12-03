@@ -11,7 +11,7 @@
   - [5. Publish changes](#5-publish-changes)
 - [Client-side implementation](#client-side-implementation)
   - [1. Get a copy of the tutorial app code files](#1-get-a-copy-of-the-tutorial-app-code-files)
-  - [2. Install the Edge extensions using CocoaPods (dependency manager)](#2-install-the-edge-extensions-using-cocoapods-dependency-manager)
+  - [2. Open the project and resolve the Edge extensions (Swift Package Manager)](#2-open-the-project-and-resolve-the-edge-extensions-swift-package-manager)
   - [3. Update tutorial app code to enable Edge features](#3-update-tutorial-app-code-to-enable-edge-features)
   - [4. Run app](#4-run-app)
   - [5. `sendEvent` implementation examples](#5-sendevent-implementation-examples)
@@ -32,7 +32,6 @@ graph LR;
 
 ### Environment
 - macOS machine with a recent version of Xcode installed
-- Cocoapods installed
 
 ## Adobe Experience Platform setup
 Before any app changes, some configuration items on the Adobe Experience Platform (AEP) side need to be set up. The end goal of this section is to create a mobile property that controls the configuration settings for the various AEP extensions used in this tutorial.
@@ -338,121 +337,28 @@ The long string after is the full path (kind of like an address) to the code rep
 
 </p></details>
 
-<details>
-  <summary> Using Swift package manager instead? </summary><p>
+### 2. Open the project and resolve the Edge extensions (Swift Package Manager)
+The tutorial app already lists the Edge extensions as Swift Package Manager dependencies, so there is nothing to install by hand.
 
-**Swift Package Manager**
-This tutorial assumes a project using Cocoapods for package dependency management, but if following along with a project that uses Swift package manager, refer to the [README for instructions on how to add the package](../../README.md#swift-package-manager).  
-
-</p></details>
-
-### 2. Install the Edge extensions using CocoaPods (dependency manager)
-Using the same terminal context, enter the following command:
-
+1. Using the same terminal context, open the project using the command:
 ```bash
-pod install
+open EdgeTutorialApp.xcodeproj
 ```
 
-<details>
-  <summary> Expected output </summary><p>
+This should automatically open the Xcode IDE. Xcode downloads (resolves) the following packages, which you can see under **Package Dependencies** in the left-side navigation panel:
 
-```
-tim@Tims-MacBook-Pro aepsdk-edge-ios % pod install
-Analyzing dependencies
-Downloading dependencies
-Generating Pods project
-Integrating client project
-Pod installation complete! There are 0 dependencies from the Podfile and 0 total pods installed.
+| Package | Products |
+| --- | --- |
+| [aepsdk-core-ios](https://github.com/adobe/aepsdk-core-ios) | `AEPCore`, `AEPLifecycle`, `AEPServices` |
+| [aepsdk-edge-ios](https://github.com/adobe/aepsdk-edge-ios) | `AEPEdge` |
+| [aepsdk-edgeconsent-ios](https://github.com/adobe/aepsdk-edgeconsent-ios) | `AEPEdgeConsent` |
+| [aepsdk-edgeidentity-ios](https://github.com/adobe/aepsdk-edgeidentity-ios) | `AEPEdgeIdentity` |
+| [aepsdk-assurance-ios](https://github.com/adobe/aepsdk-assurance-ios) | `AEPAssurance` |
 
-[!] The Podfile does not contain any dependencies.
-
-...
-
-tim@Tims-MacBook-Pro aepsdk-edge-ios % 
-```
-
-</p></details>
-
-The terminal should output something similar to the expected output above; if so, you're good to go! However, if you get an error like: "zsh: command not found: pod", then you need to [install Cocoapods](https://guides.cocoapods.org/using/getting-started.html), then open a new terminal window and follow the instructions from [initial project environment setup](#initial-project-environment-setup). 
-
-Next, install the Edge extensions for the tutorial app. This can easily be done by updating the file that controls the package dependencies for the repository. 
-
-1. Open the project using the command:
-```bash
-open EdgeTutorialApp.xcworkspace
-```
-
-This should automatically open the Xcode IDE. In Xcode:
-1. Select the dropdown chevron (**1**) next to `Pods` in the left-side navigation panel.
-2. Select the `Podfile` file (**2**).   
-   
-<img src="../Assets/edge-send-event-tutorial/client-side/xcode-pod-navigation.png" alt="All installed extensions" width="1100"/>  
-
-You should see a section like the following: 
-
-```ruby
-target 'EdgeTutorialApp' do
-=begin
-  pod 'AEPAssurance'
-  pod 'AEPCore'
-  pod 'AEPEdge'
-  pod 'AEPEdgeConsent'
-  pod 'AEPEdgeIdentity'
-  pod 'AEPLifecycle'
-  pod 'AEPServices'
-=end
-end
-```
-Add a pound symbol `#` in front of the `=begin` and `=end` like so:
-
-```ruby
-target 'EdgeTutorialApp' do
-#=begin
-  pod 'AEPAssurance'
-  pod 'AEPCore'
-  pod 'AEPEdge'
-  pod 'AEPEdgeConsent'
-  pod 'AEPEdgeIdentity'
-  pod 'AEPLifecycle'
-  pod 'AEPServices'
-#=end
-end
-```
-
-1. Go back to your terminal window and run:
-```bash
-pod update
-```
-
-Cocoapods will use the newly updated configuration file to install the new packages (all of the new Edge extensions), which will allow us to use the Edge extensions' features in the app's code. 
-
-<details>
-  <summary> Expected output </summary><p>
-
-```
-tim@Tims-MacBook-Pro aepsdk-edge-ios % pod update
-Update all pods
-Updating local specs repositories
-Analyzing dependencies
-Downloading dependencies
-Installing AEPAssurance (3.0.1)
-Installing AEPCore (3.7.1)
-Installing AEPEdge (1.4.1)
-Installing AEPEdgeConsent (1.0.1)
-Installing AEPEdgeIdentity (1.1.0)
-Installing AEPLifecycle (3.7.1)
-Installing AEPRulesEngine (1.2.0)
-Installing AEPServices (3.7.1)
-Generating Pods project
-Integrating client project
-Pod installation complete! There are 7 dependencies from the Podfile and 8 total pods installed.
-tim@Tims-MacBook-Pro aepsdk-edge-ios % 
-```
-
-</p></details>
+If the packages do not resolve automatically, select **File** -> **Packages** -> **Resolve Package Versions**. To add the extensions to your own app instead, follow the [Swift Package Manager instructions in the README](../../README.md#swift-package-manager).
 
 ### 3. Update tutorial app code to enable Edge features
-There are three files to update to enable the Edge extensions' features. Thankfully, all of the code changes are contained in block comments like the Podfile so only a few changes have to be made!
+There are three files to update to enable the Edge extensions' features. Thankfully, all of the code changes are contained in block comments so only a few changes have to be made!
 
 1. Select the dropdown chevron next to `EdgeTutorialApp` in the left-side navigation panel to open the project.
 2. Select the dropdown chevron next to `EdgeTutorialApp` to open the directory holding the code files.

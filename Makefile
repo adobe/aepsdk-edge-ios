@@ -3,6 +3,23 @@ PROJECT_NAME = $(EXTENSION_NAME)
 SCHEME_NAME_XCFRAMEWORK = AEPEdgeXCF
 TEST_APP_IOS_SCHEME = TestAppiOS
 TEST_APP_TVOS_SCHEME = TestApptvOS
+# The sample apps live in an SPM-only project: AEPEdge is the local package, AEPCore, AEPEdgeIdentity
+# and AEPAssurance come from their remote packages.
+TEST_APP_PROJECT = TestApps/AEPEdgeTestApps/AEPEdgeTestApps.xcodeproj
+# Tests run from the SPM test project: AEPEdge is the local package, AEPCore, AEPEdgeIdentity
+# and AEPTestUtils come from their remote packages.
+TEST_PROJECT = TestApps/AEPEdgeSPMTests/AEPEdgeSPMTests.xcodeproj
+# Keep DerivedData outside of TCC-protected folders (e.g. ~/Documents) so the simulator can load test bundles.
+TEST_DERIVED_DATA ?= build/out
+
+# The AEPEdge framework target (AEPEdge.xcodeproj) compiles and links against the released core
+# XCFrameworks. `make setup-deps` downloads them from the aepsdk-core-ios GitHub release into
+# $(DEPS_DIR) (gitignored); they are linked with "Do Not Embed", so AEPEdge.xcframework only
+# references them via @rpath (they are not embedded or statically linked).
+AEPCORE_VERSION ?= 5.13.0
+DEPS_DIR = .deps
+DEPS_XCFRAMEWORKS = AEPCore AEPServices AEPRulesEngine
+DEPS_RELEASE_URL = https://github.com/adobe/aepsdk-core-ios/releases/download/$(AEPCORE_VERSION)
 
 CURR_DIR := ${CURDIR}
 IOS_SIMULATOR_ARCHIVE_PATH = $(CURR_DIR)/build/ios_simulator.xcarchive/Products/Library/Frameworks/
@@ -35,74 +52,79 @@ endif
 
 setup-tools: install-githook
 
-setup:
-	pod install
+setup: setup-deps
+
+# Downloads the pinned core release XCFrameworks into $(DEPS_DIR). Re-downloads when AEPCORE_VERSION changes.
+setup-deps:
+	@if [ "$$(cat $(DEPS_DIR)/.version 2>/dev/null)" = "$(AEPCORE_VERSION)" ]; then \
+		echo "Core XCFrameworks $(AEPCORE_VERSION) already in $(DEPS_DIR)"; \
+	else \
+		set -e; \
+		rm -rf $(DEPS_DIR) && mkdir -p $(DEPS_DIR); \
+		for f in $(DEPS_XCFRAMEWORKS); do \
+			echo "Downloading $$f.xcframework $(AEPCORE_VERSION)"; \
+			curl -sSfL -o $(DEPS_DIR)/$$f.xcframework.zip $(DEPS_RELEASE_URL)/$$f.xcframework.zip; \
+			unzip -q -o $(DEPS_DIR)/$$f.xcframework.zip -d $(DEPS_DIR); \
+			rm $(DEPS_DIR)/$$f.xcframework.zip; \
+		done; \
+		echo "$(AEPCORE_VERSION)" > $(DEPS_DIR)/.version; \
+	fi
 
 clean:
 	rm -rf build
 
-pod-install:
-	pod install --repo-update
+clean-deps:
+	rm -rf $(DEPS_DIR)
 
-open:
-	open $(PROJECT_NAME).xcworkspace
+open: setup-deps
+	open $(PROJECT_NAME).xcodeproj
 
-pod-repo-update:
-	pod repo update
+ci-archive: archive
 
-pod-update: pod-repo-update
-	pod update
+archive: _archive
 
-ci-pod-repo-update:
-	bundle exec pod repo update
-
-ci-pod-install:
-	bundle exec pod install --repo-update
-
-ci-pod-update: ci-pod-repo-update
-	bundle exec pod update
-
-ci-archive: ci-pod-install _archive
-
-archive: pod-install _archive
-
-_archive: clean build-ios build-tvos
+_archive: clean setup-deps build-ios build-tvos
 	@echo "######################################################################"
 	@echo "### Generating iOS and tvOS Frameworks for $(PROJECT_NAME)"
 	@echo "######################################################################"
-	xcodebuild -create-xcframework -framework $(IOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(IOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(TVOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(TVOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(IOS_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(IOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM \
-	-framework $(TVOS_ARCHIVE_PATH)$(PROJECT_NAME).framework -debug-symbols $(TVOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM -output ./build/$(PROJECT_NAME).xcframework
+	xcodebuild -create-xcframework -framework "$(IOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(IOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(TVOS_SIMULATOR_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(TVOS_SIMULATOR_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(IOS_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(IOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" \
+	-framework "$(TVOS_ARCHIVE_PATH)$(PROJECT_NAME).framework" -debug-symbols "$(TVOS_ARCHIVE_DSYM_PATH)$(PROJECT_NAME).framework.dSYM" -output ./build/$(PROJECT_NAME).xcframework
 	
-build-ios:
+build-ios: setup-deps
 	@echo "######################################################################"
 	@echo "### Building iOS archive"
 	@echo "######################################################################"
-	xcodebuild archive -workspace $(PROJECT_NAME).xcworkspace -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/ios.xcarchive" -sdk iphoneos -destination="iOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
-	xcodebuild archive -workspace $(PROJECT_NAME).xcworkspace -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/ios_simulator.xcarchive" -sdk iphonesimulator -destination="iOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
+	xcodebuild archive -project $(PROJECT_NAME).xcodeproj -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/ios.xcarchive" -sdk iphoneos -destination="iOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
+	xcodebuild archive -project $(PROJECT_NAME).xcodeproj -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/ios_simulator.xcarchive" -sdk iphonesimulator -destination="iOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
 
-build-tvos:
+build-tvos: setup-deps
 	@echo "######################################################################"
 	@echo "### Building tvOS archive"
 	@echo "######################################################################"
-	xcodebuild archive -workspace $(PROJECT_NAME).xcworkspace -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/tvos.xcarchive" -sdk appletvos -destination="tvOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
-	xcodebuild archive -workspace $(PROJECT_NAME).xcworkspace -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/tvos_simulator.xcarchive" -sdk appletvsimulator -destination="tvOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
+	xcodebuild archive -project $(PROJECT_NAME).xcodeproj -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/tvos.xcarchive" -sdk appletvos -destination="tvOS" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
+	xcodebuild archive -project $(PROJECT_NAME).xcodeproj -scheme $(SCHEME_NAME_XCFRAMEWORK) -archivePath "./build/tvos_simulator.xcarchive" -sdk appletvsimulator -destination="tvOS Simulator" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES ADB_SKIP_LINT=YES
 
 zip:
 	cd build && zip -r -X $(PROJECT_NAME).xcframework.zip $(PROJECT_NAME).xcframework/
 	swift package compute-checksum build/$(PROJECT_NAME).xcframework.zip
 
-build-app: setup
+open-app:
+	open $(TEST_APP_PROJECT)
+
+build-sample-apps: build-app
+
+build-app:
 	@echo "######################################################################"
 	@echo "### Building $(TEST_APP_IOS_SCHEME)"
 	@echo "######################################################################"
-	xcodebuild clean build -workspace $(PROJECT_NAME).xcworkspace -scheme $(TEST_APP_IOS_SCHEME) -destination 'generic/platform=iOS Simulator'
+	xcodebuild clean build -project $(TEST_APP_PROJECT) -scheme $(TEST_APP_IOS_SCHEME) -destination 'generic/platform=iOS Simulator'
 
 	@echo "######################################################################"
 	@echo "### Building $(TEST_APP_TVOS_SCHEME)"
 	@echo "######################################################################"
-	xcodebuild clean build -workspace $(PROJECT_NAME).xcworkspace -scheme $(TEST_APP_TVOS_SCHEME) -destination 'generic/platform=tvOS Simulator'
+	xcodebuild clean build -project $(TEST_APP_PROJECT) -scheme $(TEST_APP_TVOS_SCHEME) -destination 'generic/platform=tvOS Simulator'
 
 test: unit-test-ios functional-test-ios unit-test-tvos functional-test-tvos
 
@@ -111,38 +133,42 @@ unit-test-ios:
 	@echo "### Unit Testing iOS"
 	@echo "######################################################################"
 	rm -rf build/reports/iosUnitResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "UnitTests" -destination $(IOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/iosUnitResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "UnitTests" -destination $(IOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/iosUnitResults.xcresult -enableCodeCoverage YES
 
 functional-test-ios:
 	@echo "######################################################################"
 	@echo "### Functional Testing iOS"
 	@echo "######################################################################"
 	rm -rf build/reports/iosFunctionalResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "FunctionalTests" -destination $(IOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/iosFunctionalResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "FunctionalTests" -destination $(IOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/iosFunctionalResults.xcresult -enableCodeCoverage YES
 
 unit-test-tvos:
 	@echo "######################################################################"
 	@echo "### Unit Testing tvOS"
 	@echo "######################################################################"
 	rm -rf build/reports/tvosUnitResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "UnitTests" -destination $(TVOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/tvosUnitResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "UnitTests" -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/tvosUnitResults.xcresult -enableCodeCoverage YES
 
 functional-test-tvos:
 	@echo "######################################################################"
 	@echo "### Functional Testing tvOS"
 	@echo "######################################################################"
 	rm -rf build/reports/tvosFunctionalResults.xcresult
-	xcodebuild test -workspace $(PROJECT_NAME).xcworkspace -scheme "FunctionalTests" -destination $(TVOS_DESTINATION) -derivedDataPath build/out -resultBundlePath build/reports/tvosFunctionalResults.xcresult -enableCodeCoverage YES ADB_SKIP_LINT=YES
+	xcodebuild test -project $(TEST_PROJECT) -scheme "FunctionalTests" -destination $(TVOS_DESTINATION) -derivedDataPath $(TEST_DERIVED_DATA) -resultBundlePath build/reports/tvosFunctionalResults.xcresult -enableCodeCoverage YES
+
+# Verifies Package.swift ships no test code and every test file is in the SPM test project.
+check-test-setup:
+	(sh ./Script/check-test-setup.sh)
 
 # CI alias for build and test workflow
 integration-test-ios: upstream-integration-test-ios
 
-# Runs the Edge Network (Konductor) integration tests after installing pod dependencies
+# Runs the Edge Network (Konductor) integration tests from the SPM test project
 # Usage: 
 # make upstream-integration-test-ios MOBILE_PROPERTY_ID=<property_id> EDGE_LOCATION_HINT=<location_hint>
 # If MOBILE_PROPERTY_ID is not specified, test target will use its default value.
 .SILENT: upstream-integration-test-ios # Silences Makefile's automatic echo of commands
-upstream-integration-test-ios: pod-install; \
+upstream-integration-test-ios:
 	if [ -z "$$EDGE_ENVIRONMENT" ]; then \
 		echo ''; \
 		echo '-------------------------- WARNING -------------------------------'; \
@@ -150,14 +176,14 @@ upstream-integration-test-ios: pod-install; \
 		echo '------------------------------------------------------------------'; \
 		echo ''; \
 	fi; \
+	rm -rf build/reports/iosIntegrationUpstreamResults.xcresult; \
 	xcodebuild test \
-	-workspace $(PROJECT_NAME).xcworkspace \
+	-project $(TEST_PROJECT) \
 	-scheme UpstreamIntegrationTests \
 	-destination $(IOS_DESTINATION) \
-	-derivedDataPath build/out \
+	-derivedDataPath $(TEST_DERIVED_DATA) \
 	-resultBundlePath build/reports/iosIntegrationUpstreamResults.xcresult \
 	-enableCodeCoverage YES \
-	ADB_SKIP_LINT=YES \
 	TAGS_MOBILE_PROPERTY_ID=$(TAGS_MOBILE_PROPERTY_ID) \
 	EDGE_LOCATION_HINT=$(EDGE_LOCATION_HINT)
 
@@ -165,19 +191,27 @@ install-githook:
 	git config core.hooksPath .githooks
 
 lint-autocorrect:
-	./Pods/SwiftLint/swiftlint --fix
+	swiftlint --fix
 
 lint:
-	./Pods/SwiftLint/swiftlint lint Sources TestApps
+	swiftlint lint Sources TestApps
+
+# CocoaPods is no longer supported. These no-op targets remain only because the shared
+# adobe/aepsdk-commons workflows (ios-setup-dependencies-action, ios-release.yml) still call them.
+ci-pod-install:
+	@echo "CocoaPods is no longer supported; skipping pod install."
+
+test-podspec:
+	@echo "CocoaPods is no longer supported; skipping podspec verification."
 
 test-SPM-integration:
 	sh ./Script/test-SPM.sh
 
 # Builds the AEPEdge target in Swift 6 language mode. AEPEDGE_SWIFT_VERSION is
-# only referenced by the AEPEdge target, so dependency pods keep their own modes.
-build-swift6:
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
+# only referenced by the AEPEdge target, so the prebuilt core dependencies keep their own modes.
+build-swift6: setup-deps
+	xcodebuild build -project $(PROJECT_NAME).xcodeproj -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
+	xcodebuild build -project $(PROJECT_NAME).xcodeproj -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
 
 # Compiles a Swift 6 consumer that calls the public completion-handler APIs with
 # plain closures from @MainActor code (protects the @Sendable contract). The
@@ -187,11 +221,8 @@ build-swift6:
 test-swift6-consumer:
 	sh ./Script/test-swift6-consumer.sh
 
-# Compile-only build on the minimum supported toolchain (Xcode 15.3+/Swift 5.10).
+# Compile-only build of the package on the minimum supported toolchain (Xcode 15.3+/Swift 5.10).
+# Uses swift build because Xcode 15.4 cannot open project files written by newer Xcode versions.
 build-min-toolchain:
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' ADB_SKIP_LINT=YES
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' ADB_SKIP_LINT=YES
-
-
-test-podspec:
-	sh ./Script/test-podspec.sh
+	swift build --scratch-path build/min-toolchain-ios --sdk "$$(xcrun --sdk iphonesimulator --show-sdk-path)" --triple arm64-apple-ios15.0-simulator
+	swift build --scratch-path build/min-toolchain-tvos --sdk "$$(xcrun --sdk appletvsimulator --show-sdk-path)" --triple arm64-apple-tvos15.0-simulator

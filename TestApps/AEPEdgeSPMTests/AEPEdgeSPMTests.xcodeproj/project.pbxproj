@@ -1,0 +1,806 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0390B7345F35C846847D6A1C /* EdgeStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDBC54403B2727A30336F18E /* EdgeStateTests.swift */; };
+		0A64D8AC083E7BA9140B1419 /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = C49E5715193B5DF1AD73A6B9 /* AEPServices */; };
+		0D4A3BB3209AB18446F5E556 /* TestEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D99E0A247520557020FA7DB /* TestEnvironment.swift */; };
+		0E96AF7ED877199885139AF7 /* TestBase+EdgeHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47CBABAE4DFFF39A590F4C60 /* TestBase+EdgeHelpers.swift */; };
+		10022ED1C6A88B2A367D02AC /* DeviceAttributesRequestBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE98287012955815F0A6AF1C /* DeviceAttributesRequestBuilderTests.swift */; };
+		13B4BC0041465FA57C03D9C1 /* EdgeDataEntityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4813618E6C8C112D6C9BD6AA /* EdgeDataEntityTests.swift */; };
+		248FA59ED7D0993FD913C162 /* EdgeNetworkServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455FAA10B63901F626D24C4C /* EdgeNetworkServiceTests.swift */; };
+		2494C29D29ACE3962E8EC5AD /* AEPTestUtils in Frameworks */ = {isa = PBXBuildFile; productRef = 258382B3457DD2E188ABD64C /* AEPTestUtils */; };
+		28ACFAEC9EA10D43B1955EC8 /* EdgeDatastreamConfigOverrideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD69CC32EDA51D79DC49B181 /* EdgeDatastreamConfigOverrideTests.swift */; };
+		2D2F6C6F2FD36AF7FAECAC32 /* EdgePathOverwriteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9054FE2EE1CBB7E1C16B979 /* EdgePathOverwriteTests.swift */; };
+		2E4DA43A5D1DDDA09AF160F4 /* KonductorConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D1E994F68E8F46659D738D /* KonductorConfigTests.swift */; };
+		31B477CD85C105CE145CCD35 /* SampleFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19E22F9B9412CFE22A50031 /* SampleFunctionalTests.swift */; };
+		46061A27B6D81A84131811A1 /* AEPEdgeFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FCFD69B5FDA2CDFFEA2EC65 /* AEPEdgeFunctionalTests.swift */; };
+		465EEC54DA5015A5070F4FF2 /* EdgeResponseErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F0E57857D9392497FF454E /* EdgeResponseErrorTests.swift */; };
+		47A35E1D2F6FA6FB3C31AE45 /* AEPTestUtils in Frameworks */ = {isa = PBXBuildFile; productRef = 0F7C173B44667997816E7D56 /* AEPTestUtils */; };
+		4EF475B822B6322AB55D0830 /* EdgeRequestTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C6E8B50288CE55D05946CD4 /* EdgeRequestTests.swift */; };
+		55EED46C4B399177E272D9AD /* EdgeHitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 811FE684664C8A9582E65D23 /* EdgeHitTests.swift */; };
+		5A78B6BFA9EE0C072F29094A /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = 828B064FA748E7FB8669F5AC /* AEPCore */; };
+		669575F8813550AD514E221E /* MockTask.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5051155E478FE6147DCE7AB0 /* MockTask.swift */; };
+		6B5C21822D28D5E980473CD4 /* AEPEdge in Frameworks */ = {isa = PBXBuildFile; productRef = 9E74FF011EC0B8D49D0B668D /* AEPEdge */; };
+		6CA4DCA21BF924ED9290AE4C /* NetworkResponseHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE94A36A103069A88FA68445 /* NetworkResponseHandlerTests.swift */; };
+		6EAA2D84BC15A3288DFB20EF /* DeviceAttributesEdgeExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F83FEDA8829FBDA0910570A /* DeviceAttributesEdgeExtensionTests.swift */; };
+		763356598750571100FF8397 /* EdgeQueuedEntityFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221C03BE52A731B9F36C25F1 /* EdgeQueuedEntityFunctionalTests.swift */; };
+		7A7291011D672EA638C83005 /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = F74A9A7D8187346D5E0B3435 /* AEPCore */; };
+		7AEF01F046A05BC0FA074D75 /* DeviceAttributesEdgeStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A62E9240014E6D07C315665 /* DeviceAttributesEdgeStateTests.swift */; };
+		7D95A9D3A4B3E3DD0667E8D6 /* UpstreamIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A87E30C7E450FCDC74CA3F /* UpstreamIntegrationTests.swift */; };
+		87B51A1D3F6BBDE7636D6C73 /* EdgePublicAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2AE5295D25D1914F2344B0D0 /* EdgePublicAPITests.swift */; };
+		8EB416D4F173D7ABFEFD8F52 /* TestConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EC7ADE0A6073FF13E469B3 /* TestConstants.swift */; };
+		8F9379BBC8D6BAE360BB0D7B /* CompletionHandlerFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD4457702DDC316DFA564560 /* CompletionHandlerFunctionalTests.swift */; };
+		91B1A2E224F59A99F5300445 /* SharedStateReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E477FC606490E28CD06A6E /* SharedStateReaderTests.swift */; };
+		9372CA86BE9162F329AF2CA4 /* AEPEdgeIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */; };
+		A702EB82A4799F19ADE59347 /* Edge+PublicAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1417968B3329D56E269CF58B /* Edge+PublicAPITests.swift */; };
+		A8004E83EEB7FDE70D3FDCB3 /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = D421753AFFD134739C273324 /* AEPServices */; };
+		A985D0574B71DC69B0305184 /* RequestMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF91D3A1C5BA41391B7295A /* RequestMetadataTests.swift */; };
+		AA15DFE1C428FD15A73C4B5D /* AEPEdge in Frameworks */ = {isa = PBXBuildFile; productRef = 64AB1155D71F9E49901E1711 /* AEPEdge */; };
+		AA83950282457109A563EA97 /* EdgeEndpointTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCFC8F990DF590A7A2E4F561 /* EdgeEndpointTests.swift */; };
+		ACDA5AB4FC61D7B8DDB92309 /* NetworkResponseHandlerFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD6436C03CB2A0E926352BF5 /* NetworkResponseHandlerFunctionalTests.swift */; };
+		B3D9156DEC80476B005AD62F /* IdentityStateFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 754014C2BED371BB69C2C2D8 /* IdentityStateFunctionalTests.swift */; };
+		B70B2E50FEFD5F90F298A0D4 /* AtomicTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7709C5525847ABD45C6CFD49 /* AtomicTests.swift */; };
+		BA1FE07ECFB376C0EB094327 /* FakeIdentityExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9DA1C575B00DBB3AB44E14B /* FakeIdentityExtension.swift */; };
+		BED5282C3761C58BDACB062E /* EdgeEventWarningTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5165FDD167895389BAEE02C2 /* EdgeEventWarningTests.swift */; };
+		C386A10FD44FB0A3DA3C92C6 /* MockURLSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E86BF457CC333F0D8D05002 /* MockURLSession.swift */; };
+		C589B3499024574EE43BB4B5 /* TestableEdge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 291E0382578E839D20DC860F /* TestableEdge.swift */; };
+		C7566FC13C98D132C979006F /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = C335280D5DDA8F30DDAC4154 /* AEPCore */; };
+		C765787A251F8865472DFBFA /* StoreResponsePayloadManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23E5FB3F4F34411982CA7192 /* StoreResponsePayloadManagerTests.swift */; };
+		C782548ACBF0CD3BE73581B6 /* MockResponseCallback.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEF903B895F6ED1FD145195B /* MockResponseCallback.swift */; };
+		CA9729592EFA7D851C14D555 /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = 7779264BD8DCF1B4F33F36E0 /* AEPServices */; };
+		CAAC17B573042F1D2078844D /* TestConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8EC7ADE0A6073FF13E469B3 /* TestConstants.swift */; };
+		D08475D6CE45E06FA4488CA8 /* EdgeExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEC918DDFC800C173A1B58E0 /* EdgeExtensionTests.swift */; };
+		D09D921CD5DDB88ABF979888 /* NoConfigFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B09B30EB09A786D883279EE3 /* NoConfigFunctionalTests.swift */; };
+		D184C6EA5DF4571BE4536728 /* ImplementationDetailsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 435FF1224BC0167B0FBE3A1D /* ImplementationDetailsTests.swift */; };
+		D5262CB41E20040917C68C19 /* CompletionHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03BF74E50A8A4E8203EAADE1 /* CompletionHandlerTests.swift */; };
+		D5543B16CF78E58CBA5E85DC /* AEPTestUtils in Frameworks */ = {isa = PBXBuildFile; productRef = 3687A287E1F7B62E602BC90D /* AEPTestUtils */; };
+		D73377125E71CE6A7DA15C10 /* MockNetworking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C132D47AE8CAA3C968A6FFD /* MockNetworking.swift */; };
+		D8D8C1665915E6023A45BDCA /* EdgeBatchingHitQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4DA0D7D65CF94CD5D225A9 /* EdgeBatchingHitQueueTests.swift */; };
+		DA710EB569DBA530C310A1CD /* AEPEdge in Frameworks */ = {isa = PBXBuildFile; productRef = 8B7A8171875D760FD3A7F0D0 /* AEPEdge */; };
+		E04418C3379046AEE01C8529 /* ExperienceEventTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D626BF0B141998F530D83DF /* ExperienceEventTests.swift */; };
+		E20A6E197B735872BD0C35F4 /* RequestBuilderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46EBE39520001A84B5BC6E35 /* RequestBuilderTests.swift */; };
+		E33D1F259BEE8BCBB49BB1C9 /* StoreResponsePayloadTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15D8500F2D6207ABB3E7C6F4 /* StoreResponsePayloadTests.swift */; };
+		E410F8299F9FEE8A9C863C67 /* DeviceAttributesHitProcessorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D08F4CA612E7CB4A9535BE0C /* DeviceAttributesHitProcessorTests.swift */; };
+		E53B52C9A2DF101EBDA1EB38 /* IntegrationTestConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EAEDA4F1C0EE12DB27DA99 /* IntegrationTestConstants.swift */; };
+		EDB18CA107794DE1D3152739 /* EdgeHitProcessorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA26E3EB6A3807CBEFDCB90 /* EdgeHitProcessorTests.swift */; };
+		F11432DC3AAF6A9687A10A3C /* UnitTestAssertions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA29549C4802E216DA960D6 /* UnitTestAssertions.swift */; };
+		F610CE032CF35BE67911B70D /* StateMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A74B5D446919716EC9478C98 /* StateMetadataTests.swift */; };
+		F6A7CCD6A5567DF5AB3529FC /* AEPEdgeIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = E059CAFCF1400864FD6CD909 /* AEPEdgeIdentity */; };
+		F8A97F94B966FEE058E4C060 /* EdgeBatchingConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA8F06B5EDF00F50DEFA8B01 /* EdgeBatchingConfigTests.swift */; };
+		F8CDFA3581E32D66009162DB /* ConfigOverrideTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA1121EEC2D30EBDBDB175AB /* ConfigOverrideTests.swift */; };
+		F912E084245A7CDECAAD896A /* FunctionalTestConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4135605164D46A8BE76FEE31 /* FunctionalTestConstants.swift */; };
+		FB6268D0D1DF7DEA89185442 /* TestXDMSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 575F1BE4B63F8BC452BCECD0 /* TestXDMSchema.swift */; };
+		FBB164D9DC62BE156F6E53D0 /* EdgeBundledBatchingConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BE67AB3236635A354FCEFBE /* EdgeBundledBatchingConfigTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		03BF74E50A8A4E8203EAADE1 /* CompletionHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CompletionHandlerTests.swift; sourceTree = "<group>"; };
+		05E477FC606490E28CD06A6E /* SharedStateReaderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SharedStateReaderTests.swift; sourceTree = "<group>"; };
+		0E86BF457CC333F0D8D05002 /* MockURLSession.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockURLSession.swift; sourceTree = "<group>"; };
+		1417968B3329D56E269CF58B /* Edge+PublicAPITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Edge+PublicAPITests.swift"; sourceTree = "<group>"; };
+		15D8500F2D6207ABB3E7C6F4 /* StoreResponsePayloadTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreResponsePayloadTests.swift; sourceTree = "<group>"; };
+		1C6E8B50288CE55D05946CD4 /* EdgeRequestTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeRequestTests.swift; sourceTree = "<group>"; };
+		221C03BE52A731B9F36C25F1 /* EdgeQueuedEntityFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeQueuedEntityFunctionalTests.swift; sourceTree = "<group>"; };
+		23E5FB3F4F34411982CA7192 /* StoreResponsePayloadManagerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StoreResponsePayloadManagerTests.swift; sourceTree = "<group>"; };
+		24EAEDA4F1C0EE12DB27DA99 /* IntegrationTestConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IntegrationTestConstants.swift; sourceTree = "<group>"; };
+		291E0382578E839D20DC860F /* TestableEdge.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestableEdge.swift; sourceTree = "<group>"; };
+		2AE5295D25D1914F2344B0D0 /* EdgePublicAPITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgePublicAPITests.swift; sourceTree = "<group>"; };
+		3D99E0A247520557020FA7DB /* TestEnvironment.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestEnvironment.swift; sourceTree = "<group>"; };
+		3F83FEDA8829FBDA0910570A /* DeviceAttributesEdgeExtensionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceAttributesEdgeExtensionTests.swift; sourceTree = "<group>"; };
+		4135605164D46A8BE76FEE31 /* FunctionalTestConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FunctionalTestConstants.swift; sourceTree = "<group>"; };
+		435FF1224BC0167B0FBE3A1D /* ImplementationDetailsTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ImplementationDetailsTests.swift; sourceTree = "<group>"; };
+		455FAA10B63901F626D24C4C /* EdgeNetworkServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeNetworkServiceTests.swift; sourceTree = "<group>"; };
+		46EBE39520001A84B5BC6E35 /* RequestBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestBuilderTests.swift; sourceTree = "<group>"; };
+		47CBABAE4DFFF39A590F4C60 /* TestBase+EdgeHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "TestBase+EdgeHelpers.swift"; sourceTree = "<group>"; };
+		4813618E6C8C112D6C9BD6AA /* EdgeDataEntityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeDataEntityTests.swift; sourceTree = "<group>"; };
+		5051155E478FE6147DCE7AB0 /* MockTask.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockTask.swift; sourceTree = "<group>"; };
+		5165FDD167895389BAEE02C2 /* EdgeEventWarningTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeEventWarningTests.swift; sourceTree = "<group>"; };
+		575F1BE4B63F8BC452BCECD0 /* TestXDMSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestXDMSchema.swift; sourceTree = "<group>"; };
+		58FC4F32920FE25037E19472 /* UpstreamIntegrationTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UpstreamIntegrationTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5C132D47AE8CAA3C968A6FFD /* MockNetworking.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockNetworking.swift; sourceTree = "<group>"; };
+		60D1E994F68E8F46659D738D /* KonductorConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = KonductorConfigTests.swift; sourceTree = "<group>"; };
+		6D4DA0D7D65CF94CD5D225A9 /* EdgeBatchingHitQueueTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeBatchingHitQueueTests.swift; sourceTree = "<group>"; };
+		6FCFD69B5FDA2CDFFEA2EC65 /* AEPEdgeFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AEPEdgeFunctionalTests.swift; sourceTree = "<group>"; };
+		754014C2BED371BB69C2C2D8 /* IdentityStateFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IdentityStateFunctionalTests.swift; sourceTree = "<group>"; };
+		75A87E30C7E450FCDC74CA3F /* UpstreamIntegrationTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UpstreamIntegrationTests.swift; sourceTree = "<group>"; };
+		7709C5525847ABD45C6CFD49 /* AtomicTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AtomicTests.swift; sourceTree = "<group>"; };
+		7BE67AB3236635A354FCEFBE /* EdgeBundledBatchingConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeBundledBatchingConfigTests.swift; sourceTree = "<group>"; };
+		7F98CEFEF4DC06D726DD8B91 /* UnitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = UnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		811FE684664C8A9582E65D23 /* EdgeHitTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeHitTests.swift; sourceTree = "<group>"; };
+		8D626BF0B141998F530D83DF /* ExperienceEventTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ExperienceEventTests.swift; sourceTree = "<group>"; };
+		93F7E7C6570B763B8E4AD183 /* FunctionalTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = FunctionalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9A62E9240014E6D07C315665 /* DeviceAttributesEdgeStateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceAttributesEdgeStateTests.swift; sourceTree = "<group>"; };
+		9AA26E3EB6A3807CBEFDCB90 /* EdgeHitProcessorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeHitProcessorTests.swift; sourceTree = "<group>"; };
+		A74B5D446919716EC9478C98 /* StateMetadataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = StateMetadataTests.swift; sourceTree = "<group>"; };
+		A9F0E57857D9392497FF454E /* EdgeResponseErrorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeResponseErrorTests.swift; sourceTree = "<group>"; };
+		AAA29549C4802E216DA960D6 /* UnitTestAssertions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = UnitTestAssertions.swift; sourceTree = "<group>"; };
+		AD6436C03CB2A0E926352BF5 /* NetworkResponseHandlerFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetworkResponseHandlerFunctionalTests.swift; sourceTree = "<group>"; };
+		AEC918DDFC800C173A1B58E0 /* EdgeExtensionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeExtensionTests.swift; sourceTree = "<group>"; };
+		AEF91D3A1C5BA41391B7295A /* RequestMetadataTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestMetadataTests.swift; sourceTree = "<group>"; };
+		B09B30EB09A786D883279EE3 /* NoConfigFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NoConfigFunctionalTests.swift; sourceTree = "<group>"; };
+		BA8F06B5EDF00F50DEFA8B01 /* EdgeBatchingConfigTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeBatchingConfigTests.swift; sourceTree = "<group>"; };
+		BD4457702DDC316DFA564560 /* CompletionHandlerFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CompletionHandlerFunctionalTests.swift; sourceTree = "<group>"; };
+		C9054FE2EE1CBB7E1C16B979 /* EdgePathOverwriteTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgePathOverwriteTests.swift; sourceTree = "<group>"; };
+		CCFC8F990DF590A7A2E4F561 /* EdgeEndpointTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeEndpointTests.swift; sourceTree = "<group>"; };
+		CE98287012955815F0A6AF1C /* DeviceAttributesRequestBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceAttributesRequestBuilderTests.swift; sourceTree = "<group>"; };
+		D08F4CA612E7CB4A9535BE0C /* DeviceAttributesHitProcessorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceAttributesHitProcessorTests.swift; sourceTree = "<group>"; };
+		D19E22F9B9412CFE22A50031 /* SampleFunctionalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SampleFunctionalTests.swift; sourceTree = "<group>"; };
+		D8EC7ADE0A6073FF13E469B3 /* TestConstants.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestConstants.swift; sourceTree = "<group>"; };
+		DD69CC32EDA51D79DC49B181 /* EdgeDatastreamConfigOverrideTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeDatastreamConfigOverrideTests.swift; sourceTree = "<group>"; };
+		DDBC54403B2727A30336F18E /* EdgeStateTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeStateTests.swift; sourceTree = "<group>"; };
+		DE94A36A103069A88FA68445 /* NetworkResponseHandlerTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NetworkResponseHandlerTests.swift; sourceTree = "<group>"; };
+		E9DA1C575B00DBB3AB44E14B /* FakeIdentityExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FakeIdentityExtension.swift; sourceTree = "<group>"; };
+		EEF903B895F6ED1FD145195B /* MockResponseCallback.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockResponseCallback.swift; sourceTree = "<group>"; };
+		FA1121EEC2D30EBDBDB175AB /* ConfigOverrideTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConfigOverrideTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1BEC9803776FB5F4DFA370F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA15DFE1C428FD15A73C4B5D /* AEPEdge in Frameworks */,
+				7A7291011D672EA638C83005 /* AEPCore in Frameworks */,
+				0A64D8AC083E7BA9140B1419 /* AEPServices in Frameworks */,
+				F6A7CCD6A5567DF5AB3529FC /* AEPEdgeIdentity in Frameworks */,
+				D5543B16CF78E58CBA5E85DC /* AEPTestUtils in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		27B16C08D89792A131A8FDB0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DA710EB569DBA530C310A1CD /* AEPEdge in Frameworks */,
+				C7566FC13C98D132C979006F /* AEPCore in Frameworks */,
+				CA9729592EFA7D851C14D555 /* AEPServices in Frameworks */,
+				9372CA86BE9162F329AF2CA4 /* AEPEdgeIdentity in Frameworks */,
+				47A35E1D2F6FA6FB3C31AE45 /* AEPTestUtils in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		29B42523DAF7A421726894FE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6B5C21822D28D5E980473CD4 /* AEPEdge in Frameworks */,
+				5A78B6BFA9EE0C072F29094A /* AEPCore in Frameworks */,
+				A8004E83EEB7FDE70D3FDCB3 /* AEPServices in Frameworks */,
+				2494C29D29ACE3962E8EC5AD /* AEPTestUtils in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		50A7D6B9E41C6F755F8A201F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				93F7E7C6570B763B8E4AD183 /* FunctionalTests.xctest */,
+				7F98CEFEF4DC06D726DD8B91 /* UnitTests.xctest */,
+				58FC4F32920FE25037E19472 /* UpstreamIntegrationTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		7577502D05D88C4F24C32C9F /* Edge */ = {
+			isa = PBXGroup;
+			children = (
+				D3D4A15582EE2EA364905692 /* Tests */,
+			);
+			name = Edge;
+			path = ../..;
+			sourceTree = "<group>";
+		};
+		90775EFE6B619DCDFCA638CD = {
+			isa = PBXGroup;
+			children = (
+				7577502D05D88C4F24C32C9F /* Edge */,
+				CB2B73A38C053C236D3772A6 /* Frameworks */,
+				50A7D6B9E41C6F755F8A201F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A6A3DF4E189EC37EEB127A25 /* TestUtils */ = {
+			isa = PBXGroup;
+			children = (
+				D8EC7ADE0A6073FF13E469B3 /* TestConstants.swift */,
+			);
+			name = TestUtils;
+			path = TestUtils;
+			sourceTree = "<group>";
+		};
+		CB2B73A38C053C236D3772A6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		D3D4A15582EE2EA364905692 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				E603D3478A00324B9EC95256 /* FunctionalTests */,
+				A6A3DF4E189EC37EEB127A25 /* TestUtils */,
+				E5AA033EFD5B2B073C92F6DE /* UnitTests */,
+				DC88D5810DC7393E44240B1E /* UpstreamIntegrationTests */,
+			);
+			name = Tests;
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		D4BE8C2B6EF84C4772DA5F26 /* util */ = {
+			isa = PBXGroup;
+			children = (
+				E9DA1C575B00DBB3AB44E14B /* FakeIdentityExtension.swift */,
+				4135605164D46A8BE76FEE31 /* FunctionalTestConstants.swift */,
+				575F1BE4B63F8BC452BCECD0 /* TestXDMSchema.swift */,
+				291E0382578E839D20DC860F /* TestableEdge.swift */,
+			);
+			name = util;
+			path = util;
+			sourceTree = "<group>";
+		};
+		DC88D5810DC7393E44240B1E /* UpstreamIntegrationTests */ = {
+			isa = PBXGroup;
+			children = (
+				FF1D86FEDC63FDBF332BE394 /* util */,
+				FA1121EEC2D30EBDBDB175AB /* ConfigOverrideTests.swift */,
+				75A87E30C7E450FCDC74CA3F /* UpstreamIntegrationTests.swift */,
+			);
+			name = UpstreamIntegrationTests;
+			path = UpstreamIntegrationTests;
+			sourceTree = "<group>";
+		};
+		E5AA033EFD5B2B073C92F6DE /* UnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				7709C5525847ABD45C6CFD49 /* AtomicTests.swift */,
+				03BF74E50A8A4E8203EAADE1 /* CompletionHandlerTests.swift */,
+				3F83FEDA8829FBDA0910570A /* DeviceAttributesEdgeExtensionTests.swift */,
+				9A62E9240014E6D07C315665 /* DeviceAttributesEdgeStateTests.swift */,
+				D08F4CA612E7CB4A9535BE0C /* DeviceAttributesHitProcessorTests.swift */,
+				CE98287012955815F0A6AF1C /* DeviceAttributesRequestBuilderTests.swift */,
+				BA8F06B5EDF00F50DEFA8B01 /* EdgeBatchingConfigTests.swift */,
+				6D4DA0D7D65CF94CD5D225A9 /* EdgeBatchingHitQueueTests.swift */,
+				7BE67AB3236635A354FCEFBE /* EdgeBundledBatchingConfigTests.swift */,
+				4813618E6C8C112D6C9BD6AA /* EdgeDataEntityTests.swift */,
+				CCFC8F990DF590A7A2E4F561 /* EdgeEndpointTests.swift */,
+				5165FDD167895389BAEE02C2 /* EdgeEventWarningTests.swift */,
+				AEC918DDFC800C173A1B58E0 /* EdgeExtensionTests.swift */,
+				9AA26E3EB6A3807CBEFDCB90 /* EdgeHitProcessorTests.swift */,
+				811FE684664C8A9582E65D23 /* EdgeHitTests.swift */,
+				455FAA10B63901F626D24C4C /* EdgeNetworkServiceTests.swift */,
+				2AE5295D25D1914F2344B0D0 /* EdgePublicAPITests.swift */,
+				1C6E8B50288CE55D05946CD4 /* EdgeRequestTests.swift */,
+				A9F0E57857D9392497FF454E /* EdgeResponseErrorTests.swift */,
+				DDBC54403B2727A30336F18E /* EdgeStateTests.swift */,
+				8D626BF0B141998F530D83DF /* ExperienceEventTests.swift */,
+				435FF1224BC0167B0FBE3A1D /* ImplementationDetailsTests.swift */,
+				60D1E994F68E8F46659D738D /* KonductorConfigTests.swift */,
+				5C132D47AE8CAA3C968A6FFD /* MockNetworking.swift */,
+				EEF903B895F6ED1FD145195B /* MockResponseCallback.swift */,
+				5051155E478FE6147DCE7AB0 /* MockTask.swift */,
+				0E86BF457CC333F0D8D05002 /* MockURLSession.swift */,
+				DE94A36A103069A88FA68445 /* NetworkResponseHandlerTests.swift */,
+				46EBE39520001A84B5BC6E35 /* RequestBuilderTests.swift */,
+				AEF91D3A1C5BA41391B7295A /* RequestMetadataTests.swift */,
+				05E477FC606490E28CD06A6E /* SharedStateReaderTests.swift */,
+				A74B5D446919716EC9478C98 /* StateMetadataTests.swift */,
+				23E5FB3F4F34411982CA7192 /* StoreResponsePayloadManagerTests.swift */,
+				15D8500F2D6207ABB3E7C6F4 /* StoreResponsePayloadTests.swift */,
+				AAA29549C4802E216DA960D6 /* UnitTestAssertions.swift */,
+			);
+			name = UnitTests;
+			path = UnitTests;
+			sourceTree = "<group>";
+		};
+		E603D3478A00324B9EC95256 /* FunctionalTests */ = {
+			isa = PBXGroup;
+			children = (
+				D4BE8C2B6EF84C4772DA5F26 /* util */,
+				6FCFD69B5FDA2CDFFEA2EC65 /* AEPEdgeFunctionalTests.swift */,
+				BD4457702DDC316DFA564560 /* CompletionHandlerFunctionalTests.swift */,
+				1417968B3329D56E269CF58B /* Edge+PublicAPITests.swift */,
+				DD69CC32EDA51D79DC49B181 /* EdgeDatastreamConfigOverrideTests.swift */,
+				C9054FE2EE1CBB7E1C16B979 /* EdgePathOverwriteTests.swift */,
+				221C03BE52A731B9F36C25F1 /* EdgeQueuedEntityFunctionalTests.swift */,
+				754014C2BED371BB69C2C2D8 /* IdentityStateFunctionalTests.swift */,
+				AD6436C03CB2A0E926352BF5 /* NetworkResponseHandlerFunctionalTests.swift */,
+				B09B30EB09A786D883279EE3 /* NoConfigFunctionalTests.swift */,
+				D19E22F9B9412CFE22A50031 /* SampleFunctionalTests.swift */,
+			);
+			name = FunctionalTests;
+			path = FunctionalTests;
+			sourceTree = "<group>";
+		};
+		FF1D86FEDC63FDBF332BE394 /* util */ = {
+			isa = PBXGroup;
+			children = (
+				24EAEDA4F1C0EE12DB27DA99 /* IntegrationTestConstants.swift */,
+				47CBABAE4DFFF39A590F4C60 /* TestBase+EdgeHelpers.swift */,
+				3D99E0A247520557020FA7DB /* TestEnvironment.swift */,
+			);
+			name = util;
+			path = util;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		09D32D88699514AB1DC853FC /* UnitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ADE6B1A5EB2A30CF4DD91FF7 /* Build configuration list for PBXNativeTarget "UnitTests" */;
+			buildPhases = (
+				55A1956754B625E993D4826F /* Sources */,
+				29B42523DAF7A421726894FE /* Frameworks */,
+				4B3E3798B709CEA0B84F256A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = UnitTests;
+			packageProductDependencies = (
+				9E74FF011EC0B8D49D0B668D /* AEPEdge */,
+				828B064FA748E7FB8669F5AC /* AEPCore */,
+				D421753AFFD134739C273324 /* AEPServices */,
+				258382B3457DD2E188ABD64C /* AEPTestUtils */,
+			);
+			productName = UnitTests;
+			productReference = 7F98CEFEF4DC06D726DD8B91 /* UnitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		271E2F8BA050C94487A33DCC /* FunctionalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 459388BEB6126F4C1E275E6D /* Build configuration list for PBXNativeTarget "FunctionalTests" */;
+			buildPhases = (
+				6D88FA3A3E1062A81FA2B473 /* Sources */,
+				27B16C08D89792A131A8FDB0 /* Frameworks */,
+				9FCCE22C75A461EF48A68062 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FunctionalTests;
+			packageProductDependencies = (
+				8B7A8171875D760FD3A7F0D0 /* AEPEdge */,
+				C335280D5DDA8F30DDAC4154 /* AEPCore */,
+				7779264BD8DCF1B4F33F36E0 /* AEPServices */,
+				F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */,
+				0F7C173B44667997816E7D56 /* AEPTestUtils */,
+			);
+			productName = FunctionalTests;
+			productReference = 93F7E7C6570B763B8E4AD183 /* FunctionalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F72ED2531923ACAC235B2388 /* UpstreamIntegrationTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9F175312E2F0FB4A8D92386C /* Build configuration list for PBXNativeTarget "UpstreamIntegrationTests" */;
+			buildPhases = (
+				E3DF6CFC690BCDBD4A8EDBF4 /* Sources */,
+				1BEC9803776FB5F4DFA370F5 /* Frameworks */,
+				B68BE65A109E8658AC5AF932 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = UpstreamIntegrationTests;
+			packageProductDependencies = (
+				64AB1155D71F9E49901E1711 /* AEPEdge */,
+				F74A9A7D8187346D5E0B3435 /* AEPCore */,
+				C49E5715193B5DF1AD73A6B9 /* AEPServices */,
+				E059CAFCF1400864FD6CD909 /* AEPEdgeIdentity */,
+				3687A287E1F7B62E602BC90D /* AEPTestUtils */,
+			);
+			productName = UpstreamIntegrationTests;
+			productReference = 58FC4F32920FE25037E19472 /* UpstreamIntegrationTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C2F3F42D4E7E94C38D8B2276 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+			};
+			buildConfigurationList = 231EB5BC0108FDACD452129F /* Build configuration list for PBXProject "AEPEdgeSPMTests" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 90775EFE6B619DCDFCA638CD;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */,
+				73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
+				F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */,
+				14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 50A7D6B9E41C6F755F8A201F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				09D32D88699514AB1DC853FC /* UnitTests */,
+				271E2F8BA050C94487A33DCC /* FunctionalTests */,
+				F72ED2531923ACAC235B2388 /* UpstreamIntegrationTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4B3E3798B709CEA0B84F256A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9FCCE22C75A461EF48A68062 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B68BE65A109E8658AC5AF932 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		55A1956754B625E993D4826F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D08475D6CE45E06FA4488CA8 /* EdgeExtensionTests.swift in Sources */,
+				BED5282C3761C58BDACB062E /* EdgeEventWarningTests.swift in Sources */,
+				F610CE032CF35BE67911B70D /* StateMetadataTests.swift in Sources */,
+				4EF475B822B6322AB55D0830 /* EdgeRequestTests.swift in Sources */,
+				C782548ACBF0CD3BE73581B6 /* MockResponseCallback.swift in Sources */,
+				A985D0574B71DC69B0305184 /* RequestMetadataTests.swift in Sources */,
+				E20A6E197B735872BD0C35F4 /* RequestBuilderTests.swift in Sources */,
+				E33D1F259BEE8BCBB49BB1C9 /* StoreResponsePayloadTests.swift in Sources */,
+				C765787A251F8865472DFBFA /* StoreResponsePayloadManagerTests.swift in Sources */,
+				F11432DC3AAF6A9687A10A3C /* UnitTestAssertions.swift in Sources */,
+				D184C6EA5DF4571BE4536728 /* ImplementationDetailsTests.swift in Sources */,
+				2E4DA43A5D1DDDA09AF160F4 /* KonductorConfigTests.swift in Sources */,
+				0390B7345F35C846847D6A1C /* EdgeStateTests.swift in Sources */,
+				6EAA2D84BC15A3288DFB20EF /* DeviceAttributesEdgeExtensionTests.swift in Sources */,
+				7AEF01F046A05BC0FA074D75 /* DeviceAttributesEdgeStateTests.swift in Sources */,
+				E410F8299F9FEE8A9C863C67 /* DeviceAttributesHitProcessorTests.swift in Sources */,
+				10022ED1C6A88B2A367D02AC /* DeviceAttributesRequestBuilderTests.swift in Sources */,
+				C386A10FD44FB0A3DA3C92C6 /* MockURLSession.swift in Sources */,
+				55EED46C4B399177E272D9AD /* EdgeHitTests.swift in Sources */,
+				EDB18CA107794DE1D3152739 /* EdgeHitProcessorTests.swift in Sources */,
+				FBB164D9DC62BE156F6E53D0 /* EdgeBundledBatchingConfigTests.swift in Sources */,
+				F8A97F94B966FEE058E4C060 /* EdgeBatchingConfigTests.swift in Sources */,
+				91B1A2E224F59A99F5300445 /* SharedStateReaderTests.swift in Sources */,
+				669575F8813550AD514E221E /* MockTask.swift in Sources */,
+				248FA59ED7D0993FD913C162 /* EdgeNetworkServiceTests.swift in Sources */,
+				6CA4DCA21BF924ED9290AE4C /* NetworkResponseHandlerTests.swift in Sources */,
+				465EEC54DA5015A5070F4FF2 /* EdgeResponseErrorTests.swift in Sources */,
+				AA83950282457109A563EA97 /* EdgeEndpointTests.swift in Sources */,
+				B70B2E50FEFD5F90F298A0D4 /* AtomicTests.swift in Sources */,
+				87B51A1D3F6BBDE7636D6C73 /* EdgePublicAPITests.swift in Sources */,
+				D5262CB41E20040917C68C19 /* CompletionHandlerTests.swift in Sources */,
+				D73377125E71CE6A7DA15C10 /* MockNetworking.swift in Sources */,
+				E04418C3379046AEE01C8529 /* ExperienceEventTests.swift in Sources */,
+				D8D8C1665915E6023A45BDCA /* EdgeBatchingHitQueueTests.swift in Sources */,
+				13B4BC0041465FA57C03D9C1 /* EdgeDataEntityTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D88FA3A3E1062A81FA2B473 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ACDA5AB4FC61D7B8DDB92309 /* NetworkResponseHandlerFunctionalTests.swift in Sources */,
+				8EB416D4F173D7ABFEFD8F52 /* TestConstants.swift in Sources */,
+				C589B3499024574EE43BB4B5 /* TestableEdge.swift in Sources */,
+				46061A27B6D81A84131811A1 /* AEPEdgeFunctionalTests.swift in Sources */,
+				D09D921CD5DDB88ABF979888 /* NoConfigFunctionalTests.swift in Sources */,
+				BA1FE07ECFB376C0EB094327 /* FakeIdentityExtension.swift in Sources */,
+				B3D9156DEC80476B005AD62F /* IdentityStateFunctionalTests.swift in Sources */,
+				A702EB82A4799F19ADE59347 /* Edge+PublicAPITests.swift in Sources */,
+				F912E084245A7CDECAAD896A /* FunctionalTestConstants.swift in Sources */,
+				FB6268D0D1DF7DEA89185442 /* TestXDMSchema.swift in Sources */,
+				763356598750571100FF8397 /* EdgeQueuedEntityFunctionalTests.swift in Sources */,
+				31B477CD85C105CE145CCD35 /* SampleFunctionalTests.swift in Sources */,
+				28ACFAEC9EA10D43B1955EC8 /* EdgeDatastreamConfigOverrideTests.swift in Sources */,
+				2D2F6C6F2FD36AF7FAECAC32 /* EdgePathOverwriteTests.swift in Sources */,
+				8F9379BBC8D6BAE360BB0D7B /* CompletionHandlerFunctionalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E3DF6CFC690BCDBD4A8EDBF4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E53B52C9A2DF101EBDA1EB38 /* IntegrationTestConstants.swift in Sources */,
+				CAAC17B573042F1D2078844D /* TestConstants.swift in Sources */,
+				7D95A9D3A4B3E3DD0667E8D6 /* UpstreamIntegrationTests.swift in Sources */,
+				F8CDFA3581E32D66009162DB /* ConfigOverrideTests.swift in Sources */,
+				0E96AF7ED877199885139AF7 /* TestBase+EdgeHelpers.swift in Sources */,
+				0D4A3BB3209AB18446F5E556 /* TestEnvironment.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		512ACE3C91A86D9808F1D530 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTING_SEARCH_PATHS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(SRCROOT)/../../Tests/UnitTests/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.UnitTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		5BB0011D60A8CD4574A4FD4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator appletvos appletvsimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TVOS_DEPLOYMENT_TARGET = 15.0;
+			};
+			name = Debug;
+		};
+		832A12BA27C228C58F344C02 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTING_SEARCH_PATHS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.edge.upstreamIntegrationTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+		B25FE754F9C74A236F0FF6EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_TESTING_SEARCH_PATHS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(SRCROOT)/../../Tests/FunctionalTests/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.adobe.functionalTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		231EB5BC0108FDACD452129F /* Build configuration list for PBXProject "AEPEdgeSPMTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5BB0011D60A8CD4574A4FD4A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		459388BEB6126F4C1E275E6D /* Build configuration list for PBXNativeTarget "FunctionalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B25FE754F9C74A236F0FF6EA /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		9F175312E2F0FB4A8D92386C /* Build configuration list for PBXNativeTarget "UpstreamIntegrationTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				832A12BA27C228C58F344C02 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ADE6B1A5EB2A30CF4DD91FF7 /* Build configuration list for PBXNativeTarget "UnitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				512ACE3C91A86D9808F1D530 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios.git";
+			requirement = {
+				branch = "ios-27";
+				kind = branch;
+			};
+		};
+		F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-testutils-ios.git";
+			requirement = {
+				branch = "ios27-spm";
+				kind = branch;
+			};
+		};
+		14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-edgeidentity-ios.git";
+			requirement = {
+				branch = "ios-27";
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		0F7C173B44667997816E7D56 /* AEPTestUtils */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
+			productName = AEPTestUtils;
+		};
+		258382B3457DD2E188ABD64C /* AEPTestUtils */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
+			productName = AEPTestUtils;
+		};
+		3687A287E1F7B62E602BC90D /* AEPTestUtils */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
+			productName = AEPTestUtils;
+		};
+		64AB1155D71F9E49901E1711 /* AEPEdge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */;
+			productName = AEPEdge;
+		};
+		7779264BD8DCF1B4F33F36E0 /* AEPServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPServices;
+		};
+		828B064FA748E7FB8669F5AC /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+		8B7A8171875D760FD3A7F0D0 /* AEPEdge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */;
+			productName = AEPEdge;
+		};
+		9E74FF011EC0B8D49D0B668D /* AEPEdge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */;
+			productName = AEPEdge;
+		};
+		C335280D5DDA8F30DDAC4154 /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+		C49E5715193B5DF1AD73A6B9 /* AEPServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPServices;
+		};
+		D421753AFFD134739C273324 /* AEPServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPServices;
+		};
+		E059CAFCF1400864FD6CD909 /* AEPEdgeIdentity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */;
+			productName = AEPEdgeIdentity;
+		};
+		F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */;
+			productName = AEPEdgeIdentity;
+		};
+		F74A9A7D8187346D5E0B3435 /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = C2F3F42D4E7E94C38D8B2276 /* Project object */;
+}
