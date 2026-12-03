@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -19,7 +19,6 @@
 		2D2F6C6F2FD36AF7FAECAC32 /* EdgePathOverwriteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9054FE2EE1CBB7E1C16B979 /* EdgePathOverwriteTests.swift */; };
 		2E4DA43A5D1DDDA09AF160F4 /* KonductorConfigTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D1E994F68E8F46659D738D /* KonductorConfigTests.swift */; };
 		31B477CD85C105CE145CCD35 /* SampleFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D19E22F9B9412CFE22A50031 /* SampleFunctionalTests.swift */; };
-		3B3F8DE0B94C4A06E6A2CDB8 /* Edge+ConsentTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F91FE6F46B531BE122837A5 /* Edge+ConsentTests.swift */; };
 		46061A27B6D81A84131811A1 /* AEPEdgeFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FCFD69B5FDA2CDFFEA2EC65 /* AEPEdgeFunctionalTests.swift */; };
 		465EEC54DA5015A5070F4FF2 /* EdgeResponseErrorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F0E57857D9392497FF454E /* EdgeResponseErrorTests.swift */; };
 		47A35E1D2F6FA6FB3C31AE45 /* AEPTestUtils in Frameworks */ = {isa = PBXBuildFile; productRef = 0F7C173B44667997816E7D56 /* AEPTestUtils */; };
@@ -31,7 +30,6 @@
 		6CA4DCA21BF924ED9290AE4C /* NetworkResponseHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE94A36A103069A88FA68445 /* NetworkResponseHandlerTests.swift */; };
 		6EAA2D84BC15A3288DFB20EF /* DeviceAttributesEdgeExtensionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F83FEDA8829FBDA0910570A /* DeviceAttributesEdgeExtensionTests.swift */; };
 		763356598750571100FF8397 /* EdgeQueuedEntityFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 221C03BE52A731B9F36C25F1 /* EdgeQueuedEntityFunctionalTests.swift */; };
-		784CC8E30D39095CB0AF5F24 /* AEPEdgeConsent in Frameworks */ = {isa = PBXBuildFile; productRef = 95D9E70E9968B26DBB7A7B94 /* AEPEdgeConsent */; };
 		7A7291011D672EA638C83005 /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = F74A9A7D8187346D5E0B3435 /* AEPCore */; };
 		7AEF01F046A05BC0FA074D75 /* DeviceAttributesEdgeStateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A62E9240014E6D07C315665 /* DeviceAttributesEdgeStateTests.swift */; };
 		7D95A9D3A4B3E3DD0667E8D6 /* UpstreamIntegrationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75A87E30C7E450FCDC74CA3F /* UpstreamIntegrationTests.swift */; };
@@ -40,7 +38,6 @@
 		8F9379BBC8D6BAE360BB0D7B /* CompletionHandlerFunctionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD4457702DDC316DFA564560 /* CompletionHandlerFunctionalTests.swift */; };
 		91B1A2E224F59A99F5300445 /* SharedStateReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05E477FC606490E28CD06A6E /* SharedStateReaderTests.swift */; };
 		9372CA86BE9162F329AF2CA4 /* AEPEdgeIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */; };
-		95BFDE07DB7E1384E7C4CFF0 /* AEPEdgeConsent in Frameworks */ = {isa = PBXBuildFile; productRef = E6C3713636E331198AAEA769 /* AEPEdgeConsent */; };
 		A702EB82A4799F19ADE59347 /* Edge+PublicAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1417968B3329D56E269CF58B /* Edge+PublicAPITests.swift */; };
 		A8004E83EEB7FDE70D3FDCB3 /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = D421753AFFD134739C273324 /* AEPServices */; };
 		A985D0574B71DC69B0305184 /* RequestMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEF91D3A1C5BA41391B7295A /* RequestMetadataTests.swift */; };
@@ -102,7 +99,6 @@
 		46EBE39520001A84B5BC6E35 /* RequestBuilderTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RequestBuilderTests.swift; sourceTree = "<group>"; };
 		47CBABAE4DFFF39A590F4C60 /* TestBase+EdgeHelpers.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "TestBase+EdgeHelpers.swift"; sourceTree = "<group>"; };
 		4813618E6C8C112D6C9BD6AA /* EdgeDataEntityTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeDataEntityTests.swift; sourceTree = "<group>"; };
-		4F91FE6F46B531BE122837A5 /* Edge+ConsentTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "Edge+ConsentTests.swift"; sourceTree = "<group>"; };
 		5051155E478FE6147DCE7AB0 /* MockTask.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MockTask.swift; sourceTree = "<group>"; };
 		5165FDD167895389BAEE02C2 /* EdgeEventWarningTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EdgeEventWarningTests.swift; sourceTree = "<group>"; };
 		575F1BE4B63F8BC452BCECD0 /* TestXDMSchema.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestXDMSchema.swift; sourceTree = "<group>"; };
@@ -153,7 +149,6 @@
 				7A7291011D672EA638C83005 /* AEPCore in Frameworks */,
 				0A64D8AC083E7BA9140B1419 /* AEPServices in Frameworks */,
 				F6A7CCD6A5567DF5AB3529FC /* AEPEdgeIdentity in Frameworks */,
-				95BFDE07DB7E1384E7C4CFF0 /* AEPEdgeConsent in Frameworks */,
 				D5543B16CF78E58CBA5E85DC /* AEPTestUtils in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -166,7 +161,6 @@
 				C7566FC13C98D132C979006F /* AEPCore in Frameworks */,
 				CA9729592EFA7D851C14D555 /* AEPServices in Frameworks */,
 				9372CA86BE9162F329AF2CA4 /* AEPEdgeIdentity in Frameworks */,
-				784CC8E30D39095CB0AF5F24 /* AEPEdgeConsent in Frameworks */,
 				47A35E1D2F6FA6FB3C31AE45 /* AEPTestUtils in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -313,7 +307,6 @@
 				D4BE8C2B6EF84C4772DA5F26 /* util */,
 				6FCFD69B5FDA2CDFFEA2EC65 /* AEPEdgeFunctionalTests.swift */,
 				BD4457702DDC316DFA564560 /* CompletionHandlerFunctionalTests.swift */,
-				4F91FE6F46B531BE122837A5 /* Edge+ConsentTests.swift */,
 				1417968B3329D56E269CF58B /* Edge+PublicAPITests.swift */,
 				DD69CC32EDA51D79DC49B181 /* EdgeDatastreamConfigOverrideTests.swift */,
 				C9054FE2EE1CBB7E1C16B979 /* EdgePathOverwriteTests.swift */,
@@ -382,7 +375,6 @@
 				C335280D5DDA8F30DDAC4154 /* AEPCore */,
 				7779264BD8DCF1B4F33F36E0 /* AEPServices */,
 				F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */,
-				95D9E70E9968B26DBB7A7B94 /* AEPEdgeConsent */,
 				0F7C173B44667997816E7D56 /* AEPTestUtils */,
 			);
 			productName = FunctionalTests;
@@ -407,7 +399,6 @@
 				F74A9A7D8187346D5E0B3435 /* AEPCore */,
 				C49E5715193B5DF1AD73A6B9 /* AEPServices */,
 				E059CAFCF1400864FD6CD909 /* AEPEdgeIdentity */,
-				E6C3713636E331198AAEA769 /* AEPEdgeConsent */,
 				3687A287E1F7B62E602BC90D /* AEPTestUtils */,
 			);
 			productName = UpstreamIntegrationTests;
@@ -425,7 +416,6 @@
 				LastUpgradeCheck = 2700;
 			};
 			buildConfigurationList = 231EB5BC0108FDACD452129F /* Build configuration list for PBXProject "AEPEdgeSPMTests" */;
-			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -436,10 +426,9 @@
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
 				30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */,
-				73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */,
-				F729DF8F11B94567500F7FD1 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */,
-				14B3DC849C6541294413E245 /* XCLocalSwiftPackageReference "aepsdk-edgeidentity-ios" */,
-				35AF2F307EE511F534AAE471 /* XCLocalSwiftPackageReference "aepsdk-edgeconsent-ios" */,
+				73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
+				F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */,
+				14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 50A7D6B9E41C6F755F8A201F /* Products */;
@@ -533,7 +522,6 @@
 				B3D9156DEC80476B005AD62F /* IdentityStateFunctionalTests.swift in Sources */,
 				A702EB82A4799F19ADE59347 /* Edge+PublicAPITests.swift in Sources */,
 				F912E084245A7CDECAAD896A /* FunctionalTestConstants.swift in Sources */,
-				3B3F8DE0B94C4A06E6A2CDB8 /* Edge+ConsentTests.swift in Sources */,
 				FB6268D0D1DF7DEA89185442 /* TestXDMSchema.swift in Sources */,
 				763356598750571100FF8397 /* EdgeQueuedEntityFunctionalTests.swift in Sources */,
 				31B477CD85C105CE145CCD35 /* SampleFunctionalTests.swift in Sources */,
@@ -708,42 +696,53 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		14B3DC849C6541294413E245 /* XCLocalSwiftPackageReference "aepsdk-edgeidentity-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-edgeidentity-ios";
-		};
 		30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
 		};
-		35AF2F307EE511F534AAE471 /* XCLocalSwiftPackageReference "aepsdk-edgeconsent-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-edgeconsent-ios";
-		};
-		73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-core-ios";
-		};
-		F729DF8F11B94567500F7FD1 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = "../../../aepsdk-testutils-ios";
-		};
 /* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios.git";
+			requirement = {
+				branch = "ios-27";
+				kind = branch;
+			};
+		};
+		F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-testutils-ios.git";
+			requirement = {
+				branch = "ios27-spm";
+				kind = branch;
+			};
+		};
+		14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-edgeidentity-ios.git";
+			requirement = {
+				branch = "ios-27";
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		0F7C173B44667997816E7D56 /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = F729DF8F11B94567500F7FD1 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		258382B3457DD2E188ABD64C /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = F729DF8F11B94567500F7FD1 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		3687A287E1F7B62E602BC90D /* AEPTestUtils */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = F729DF8F11B94567500F7FD1 /* XCLocalSwiftPackageReference "aepsdk-testutils-ios" */;
+			package = F729DF8F11B94567500F7FD1 /* XCRemoteSwiftPackageReference "aepsdk-testutils-ios" */;
 			productName = AEPTestUtils;
 		};
 		64AB1155D71F9E49901E1711 /* AEPEdge */ = {
@@ -753,23 +752,18 @@
 		};
 		7779264BD8DCF1B4F33F36E0 /* AEPServices */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPServices;
 		};
 		828B064FA748E7FB8669F5AC /* AEPCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPCore;
 		};
 		8B7A8171875D760FD3A7F0D0 /* AEPEdge */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 30662801B98A88EF2E5F402F /* XCLocalSwiftPackageReference ".." */;
 			productName = AEPEdge;
-		};
-		95D9E70E9968B26DBB7A7B94 /* AEPEdgeConsent */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 35AF2F307EE511F534AAE471 /* XCLocalSwiftPackageReference "aepsdk-edgeconsent-ios" */;
-			productName = AEPEdgeConsent;
 		};
 		9E74FF011EC0B8D49D0B668D /* AEPEdge */ = {
 			isa = XCSwiftPackageProductDependency;
@@ -778,37 +772,32 @@
 		};
 		C335280D5DDA8F30DDAC4154 /* AEPCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPCore;
 		};
 		C49E5715193B5DF1AD73A6B9 /* AEPServices */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPServices;
 		};
 		D421753AFFD134739C273324 /* AEPServices */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPServices;
 		};
 		E059CAFCF1400864FD6CD909 /* AEPEdgeIdentity */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 14B3DC849C6541294413E245 /* XCLocalSwiftPackageReference "aepsdk-edgeidentity-ios" */;
+			package = 14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */;
 			productName = AEPEdgeIdentity;
-		};
-		E6C3713636E331198AAEA769 /* AEPEdgeConsent */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 35AF2F307EE511F534AAE471 /* XCLocalSwiftPackageReference "aepsdk-edgeconsent-ios" */;
-			productName = AEPEdgeConsent;
 		};
 		F2ECAC5F44C79D58A3D621DA /* AEPEdgeIdentity */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 14B3DC849C6541294413E245 /* XCLocalSwiftPackageReference "aepsdk-edgeidentity-ios" */;
+			package = 14B3DC849C6541294413E245 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */;
 			productName = AEPEdgeIdentity;
 		};
 		F74A9A7D8187346D5E0B3435 /* AEPCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 73441400482A121511C35085 /* XCLocalSwiftPackageReference "aepsdk-core-ios" */;
+			package = 73441400482A121511C35085 /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
 			productName = AEPCore;
 		};
 /* End XCSwiftPackageProductDependency section */

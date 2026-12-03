@@ -12,7 +12,6 @@
 
 import AEPCore
 import AEPEdge
-import AEPEdgeConsent
 import AEPEdgeIdentity
 import AEPServices
 import SwiftUI
@@ -69,8 +68,6 @@ struct ContentView: View {
                         }
                         #endif
                         edgeView.background(secondaryBackgroundColor)
-                        Divider().background(dividerColor)
-                        consentSection
                         Divider().background(dividerColor)
                         edgeIdentitySection.background(secondaryBackgroundColor)
                         Divider().background(dividerColor)
@@ -157,38 +154,6 @@ struct ContentView: View {
                     }
                 }).padding()
             }
-        }
-    }
-
-    var consentSection: some View {
-        VStack {
-            Text("Collect Consent").frame(maxWidth: .infinity, alignment: .leading).padding(10).font(.system(size: 20))
-            HStack {
-                Spacer()
-                Button("Yes", action: {
-                    Consent.update(with: ["consents": ["collect": ["val": "y"]]])
-                    self.getConsents()
-                })
-
-                Spacer()
-                Button("No", action: {
-                    Consent.update(with: ["consents": ["collect": ["val": "n"]]])
-                    self.getConsents()
-                })
-
-                Spacer()
-                Button("Pending", action: {
-                    Consent.update(with: ["consents": ["collect": ["val": "p"]]])
-                    self.getConsents()
-                })
-
-                Spacer()
-                Button("Get Consents", action: {
-                    self.getConsents()
-                })
-
-                Spacer()
-            }.padding()
         }
     }
 
@@ -302,17 +267,6 @@ struct ContentView: View {
             }
             DispatchQueue.main.async {
                 self.dataContent = text
-            }
-        }
-    }
-
-    private func getConsents() {
-        Consent.getConsents { consents, error in
-            guard error == nil, let consents = consents else { return }
-            guard let jsonData = try? JSONSerialization.data(withJSONObject: consents, options: .prettyPrinted) else { return }
-            guard let jsonStr = String(data: jsonData, encoding: .utf8) else { return }
-            DispatchQueue.main.async {
-                self.dataContent = jsonStr
             }
         }
     }
