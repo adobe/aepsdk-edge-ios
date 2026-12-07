@@ -82,8 +82,8 @@ class NetworkResponseHandler {
     func removeWaitingEvents(requestId: String) -> [Event]? {
         guard !requestId.isEmpty else { return nil }
 
-        _ = highestObservedIndex.removeValue(forKey: requestId)
-        _ = nextCompletionIndex.removeValue(forKey: requestId)
+        highestObservedIndex.removeValue(forKey: requestId)
+        nextCompletionIndex.removeValue(forKey: requestId)
         return sentEventsWaitingResponse.removeValue(forKey: requestId)
     }
 

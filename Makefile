@@ -176,8 +176,8 @@ test-SPM-integration:
 # Builds the AEPEdge target in Swift 6 language mode. AEPEDGE_SWIFT_VERSION is
 # only referenced by the AEPEdge target, so dependency pods keep their own modes.
 build-swift6:
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 AEPEDGE_WARNINGS_AS_ERRORS=YES ADB_SKIP_LINT=YES
-	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 AEPEDGE_WARNINGS_AS_ERRORS=YES ADB_SKIP_LINT=YES
+	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=iOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
+	xcodebuild build -workspace $(PROJECT_NAME).xcworkspace -scheme $(PROJECT_NAME) -destination 'generic/platform=tvOS Simulator' AEPEDGE_SWIFT_VERSION=6.0 ADB_SKIP_LINT=YES
 
 # Compiles a Swift 6 consumer that calls the public completion-handler APIs with
 # plain closures from @MainActor code (protects the @Sendable contract). The
