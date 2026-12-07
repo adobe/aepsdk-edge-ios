@@ -24,7 +24,8 @@ import Foundation
 /// - batching enabled -> window of `min(queue.count(), maxBatchSize)`, where `maxBatchSize` comes from
 ///   the head entity's `edge.batching` object (falling back to `MAX_BATCH_SIZE` when absent or
 ///   non-positive, clamped to `MAX_BATCH_SIZE_LIMIT` regardless of source).
-class EdgeBatchingHitQueue: HitQueuing {
+/// Marked unchecked Sendable because every stored property is a constant, mutable flags live in the `Atomic` `state`, and `DataQueue` serializes its own access, so closures on `queue` can capture `self` safely.
+final class EdgeBatchingHitQueue: HitQueuing, @unchecked Sendable {
     private let SELF_TAG = "EdgeBatchingHitQueue"
     let processor: HitProcessing
     private let edgeHitProcessor: EdgeHitProcessor
@@ -98,7 +99,8 @@ class EdgeBatchingHitQueue: HitQueuing {
     /// `handleOutcome`'s), so calls to this method never overlap with each other — it is safe to set the
     /// flag true only once an actual batch has been found, right before dispatching it.
     private func processNextBatch() {
-        queue.async {
+        // The strong capture is written out explicitly to keep today's lifetime while the inner completion still captures weakly.
+        queue.async { [self] in
             var canStart = false
             self.state.mutate { canStart = !$0.suspended && !$0.isTaskScheduled }
             guard canStart else { return }
@@ -159,7 +161,8 @@ class EdgeBatchingHitQueue: HitQueuing {
             }
 
         case .partialRemove(let resolvedHeadCount, let retryInterval):
-            queue.async {
+            // The strong capture is written out explicitly to keep today's lifetime while the retry timer still captures weakly.
+            queue.async { [self] in
                 if resolvedHeadCount > 0 {
                     _ = self.dataQueue.remove(n: resolvedHeadCount)
                 }
