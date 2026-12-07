@@ -15,7 +15,8 @@ import AEPServices
 import Foundation
 
 /// Updates the state of the  `Edge` extension based on the Collect consent status
-class EdgeState {
+/// Marked unchecked Sendable because its mutable stored state is read and written on `queue`, except `hasBooted`, which only the extension's serial event queue touches.
+final class EdgeState: @unchecked Sendable {
     private let SELF_TAG = "EdgeState"
     private let queue: DispatchQueue
     private var _implementationDetails: [String: Any]?
@@ -30,7 +31,11 @@ class EdgeState {
     }
     private(set) var implementationDetails: [String: Any]? {
         get { queue.sync { self._implementationDetails } }
-        set { queue.async { self._implementationDetails = newValue } }
+        set {
+            // The dictionary is a copied value that only this queue reads afterwards, so it is safe to send.
+            nonisolated(unsafe) let value = newValue
+            queue.async { self._implementationDetails = value }
+        }
     }
 
     #if DEBUG
@@ -61,8 +66,8 @@ class EdgeState {
                         createSharedState: @escaping (_ data: [String: Any], _ event: Event?) -> Void) {
         guard !hasBooted else { return }
 
-        // load data from local storage
-        edgeProperties.loadFromPersistence()
+        // load data from local storage on the state queue, where the location hint methods also read and write it
+        queue.sync { edgeProperties.loadFromPersistence() }
 
         // Important: set implementationDetails before starting the hit queue so it is available to the EdgeHitProcessor
         let hubSharedState = getSharedState(EdgeConstants.SharedState.Hub.SHARED_OWNER_NAME, event, false)
@@ -86,7 +91,8 @@ class EdgeState {
         //             An extension should NOT mix creating shared states using nil and using received events
         //             as it can cause shared state generation to fail due to received events having potentially
         //             lower event numbers than states using nil.
-        createSharedState(edgeProperties.toEventData(), nil)
+        let edgePropertiesData = queue.sync { edgeProperties.toEventData() }
+        createSharedState(edgePropertiesData, nil)
 
         hasBooted = true
         // Started after persisted properties and implementationDetails are loaded, so restored hits use them.
@@ -118,6 +124,8 @@ class EdgeState {
     ///   - ttlSeconds: the time-to-live in seconds for the given location hint
     ///   - createSharedState: function which creates a shared state with the Event Hub
     func setLocationHint(hint: String, ttlSeconds: TimeInterval, createSharedState: @escaping (_ data: [String: Any], _ event: Event?) -> Void) {
+        // The callback forwards to the thread safe extension runtime, so it is safe to call from this queue.
+        nonisolated(unsafe) let createSharedState = createSharedState
         queue.async {
             let needsStateUpdate = self.edgeProperties.setLocationHint(hint: hint, ttlSeconds: ttlSeconds)
 
@@ -138,6 +146,8 @@ class EdgeState {
     /// which clears the location hint value.
     /// - Parameter createSharedState: function which creates a shared state with the Event Hub
     func clearLocationHint(createSharedState: @escaping (_ data: [String: Any], _ event: Event?) -> Void) {
+        // The callback forwards to the thread safe extension runtime, so it is safe to call from this queue.
+        nonisolated(unsafe) let createSharedState = createSharedState
         queue.async {
             let needsStateUpdate = self.edgeProperties.clearLocationHint()
 
