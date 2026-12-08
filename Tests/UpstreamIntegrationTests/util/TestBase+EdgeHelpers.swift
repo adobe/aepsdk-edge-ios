@@ -13,6 +13,7 @@
 import AEPCore
 import AEPEdge
 import AEPTestUtils
+import Foundation
 
 extension TestBase {
     /// Sets the initial Edge location hint for the test suite if a valid, non-nil, and non-empty location hint is provided.

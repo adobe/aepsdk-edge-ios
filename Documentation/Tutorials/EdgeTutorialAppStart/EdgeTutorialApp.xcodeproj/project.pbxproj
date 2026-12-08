@@ -29,12 +29,16 @@
 		4C5CA74A28D0563000BD8DF9 /* PaymentsItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CA74928D0563000BD8DF9 /* PaymentsItem.swift */; };
 		4C5CA74C28D0570800BD8DF9 /* MobileSDKCommerceSchema.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CA74B28D0570800BD8DF9 /* MobileSDKCommerceSchema.swift */; };
 		4C5CA74E28D0572000BD8DF9 /* ProductListItemsItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4C5CA74D28D0572000BD8DF9 /* ProductListItemsItem.swift */; };
-		C643FA6CFD6A2DE29AC38828 /* Pods_EdgeTutorialApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 37522DE711F1778B0BBE0F7C /* Pods_EdgeTutorialApp.framework */; };
+		88998548AE8758AC50C92C91 /* AEPCore in Frameworks */ = {isa = PBXBuildFile; productRef = DD88F6496A649CFBCB8B08CA /* AEPCore */; };
+		3A9E9C043C3F618201B7A37A /* AEPLifecycle in Frameworks */ = {isa = PBXBuildFile; productRef = 8F81144CA7AA714F348191C9 /* AEPLifecycle */; };
+		046A8B210C5CEB839DDC377F /* AEPServices in Frameworks */ = {isa = PBXBuildFile; productRef = 22692135166D84471B9DED21 /* AEPServices */; };
+		F84405D90D09CBCDC75862BA /* AEPEdge in Frameworks */ = {isa = PBXBuildFile; productRef = 185D61AB18E9E02C302DBD83 /* AEPEdge */; };
+		9B811E68A5077A077E8AD95A /* AEPEdgeConsent in Frameworks */ = {isa = PBXBuildFile; productRef = 58934F3DC5F566F332A9D833 /* AEPEdgeConsent */; };
+		FAE643350DB6213654FB789A /* AEPEdgeIdentity in Frameworks */ = {isa = PBXBuildFile; productRef = F6807EE6A29F6C2EE3129671 /* AEPEdgeIdentity */; };
+		DFB66C30A90E07F045F64E55 /* AEPAssurance in Frameworks */ = {isa = PBXBuildFile; productRef = 234FE71A9C61F445401960B0 /* AEPAssurance */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		018C2BEC1EA1107273FE4C9D /* Pods-EdgeTutorialApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EdgeTutorialApp.release.xcconfig"; path = "Target Support Files/Pods-EdgeTutorialApp/Pods-EdgeTutorialApp.release.xcconfig"; sourceTree = "<group>"; };
-		37522DE711F1778B0BBE0F7C /* Pods_EdgeTutorialApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_EdgeTutorialApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C5CA71028CFE46700BD8DF9 /* EdgeTutorialApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EdgeTutorialApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		4C5CA71528CFE46700BD8DF9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		4C5CA72128CFE4F600BD8DF9 /* SceneDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -59,9 +63,6 @@
 		4C5CA74928D0563000BD8DF9 /* PaymentsItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentsItem.swift; sourceTree = "<group>"; };
 		4C5CA74B28D0570800BD8DF9 /* MobileSDKCommerceSchema.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileSDKCommerceSchema.swift; sourceTree = "<group>"; };
 		4C5CA74D28D0572000BD8DF9 /* ProductListItemsItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProductListItemsItem.swift; sourceTree = "<group>"; };
-		6FEE38FA942E0937F1C7979D /* Pods-EdgeTutorialAppStart.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EdgeTutorialAppStart.debug.xcconfig"; path = "Target Support Files/Pods-EdgeTutorialAppStart/Pods-EdgeTutorialAppStart.debug.xcconfig"; sourceTree = "<group>"; };
-		B6A7E404911A2A89D87A8DED /* Pods-EdgeTutorialAppStart.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EdgeTutorialAppStart.release.xcconfig"; path = "Target Support Files/Pods-EdgeTutorialAppStart/Pods-EdgeTutorialAppStart.release.xcconfig"; sourceTree = "<group>"; };
-		D84A8C2ADC3A1791FB50F441 /* Pods-EdgeTutorialApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-EdgeTutorialApp.debug.xcconfig"; path = "Target Support Files/Pods-EdgeTutorialApp/Pods-EdgeTutorialApp.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -69,28 +70,24 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C643FA6CFD6A2DE29AC38828 /* Pods_EdgeTutorialApp.framework in Frameworks */,
+				88998548AE8758AC50C92C91 /* AEPCore in Frameworks */,
+				3A9E9C043C3F618201B7A37A /* AEPLifecycle in Frameworks */,
+				046A8B210C5CEB839DDC377F /* AEPServices in Frameworks */,
+				F84405D90D09CBCDC75862BA /* AEPEdge in Frameworks */,
+				9B811E68A5077A077E8AD95A /* AEPEdgeConsent in Frameworks */,
+				FAE643350DB6213654FB789A /* AEPEdgeIdentity in Frameworks */,
+				DFB66C30A90E07F045F64E55 /* AEPAssurance in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		410A96DE0966BA0E555B0788 /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				37522DE711F1778B0BBE0F7C /* Pods_EdgeTutorialApp.framework */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
 		4C5CA70728CFE46700BD8DF9 = {
 			isa = PBXGroup;
 			children = (
 				4C5CA71228CFE46700BD8DF9 /* EdgeTutorialApp */,
 				4C5CA71128CFE46700BD8DF9 /* Products */,
-				DC416DD731848910B3647383 /* Pods */,
-				410A96DE0966BA0E555B0788 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -140,17 +137,6 @@
 			path = xdm;
 			sourceTree = "<group>";
 		};
-		DC416DD731848910B3647383 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				6FEE38FA942E0937F1C7979D /* Pods-EdgeTutorialAppStart.debug.xcconfig */,
-				B6A7E404911A2A89D87A8DED /* Pods-EdgeTutorialAppStart.release.xcconfig */,
-				D84A8C2ADC3A1791FB50F441 /* Pods-EdgeTutorialApp.debug.xcconfig */,
-				018C2BEC1EA1107273FE4C9D /* Pods-EdgeTutorialApp.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -158,7 +144,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 4C5CA71E28CFE46700BD8DF9 /* Build configuration list for PBXNativeTarget "EdgeTutorialApp" */;
 			buildPhases = (
-				54761130470530172328EAE5 /* [CP] Check Pods Manifest.lock */,
 				4C5CA70C28CFE46700BD8DF9 /* Sources */,
 				4C5CA70D28CFE46700BD8DF9 /* Frameworks */,
 				4C5CA70E28CFE46700BD8DF9 /* Resources */,
@@ -168,6 +153,15 @@
 			dependencies = (
 			);
 			name = EdgeTutorialApp;
+			packageProductDependencies = (
+				DD88F6496A649CFBCB8B08CA /* AEPCore */,
+				8F81144CA7AA714F348191C9 /* AEPLifecycle */,
+				22692135166D84471B9DED21 /* AEPServices */,
+				185D61AB18E9E02C302DBD83 /* AEPEdge */,
+				58934F3DC5F566F332A9D833 /* AEPEdgeConsent */,
+				F6807EE6A29F6C2EE3129671 /* AEPEdgeIdentity */,
+				234FE71A9C61F445401960B0 /* AEPAssurance */,
+			);
 			productName = EdgeTutorialAppStart;
 			productReference = 4C5CA71028CFE46700BD8DF9 /* EdgeTutorialApp.app */;
 			productType = "com.apple.product-type.application";
@@ -179,8 +173,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1340;
-				LastUpgradeCheck = 1340;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
 				TargetAttributes = {
 					4C5CA70F28CFE46700BD8DF9 = {
 						CreatedOnToolsVersion = 13.4.1;
@@ -196,6 +190,13 @@
 				Base,
 			);
 			mainGroup = 4C5CA70728CFE46700BD8DF9;
+			packageReferences = (
+				5EFEB11B55AF34776E1B0CCA /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */,
+				351BC157D204647E85549F43 /* XCRemoteSwiftPackageReference "aepsdk-edge-ios" */,
+				5CD3E8AFE0E739A8924935B5 /* XCRemoteSwiftPackageReference "aepsdk-edgeconsent-ios" */,
+				F4AE1E8EA032A4F7A2C67463 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */,
+				02A7A4AC2C29884D2C2FAB79 /* XCRemoteSwiftPackageReference "aepsdk-assurance-ios" */,
+			);
 			productRefGroup = 4C5CA71128CFE46700BD8DF9 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -217,31 +218,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		54761130470530172328EAE5 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-EdgeTutorialApp-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		4C5CA70C28CFE46700BD8DF9 /* Sources */ = {
@@ -334,7 +310,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -388,7 +364,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -400,7 +376,6 @@
 		};
 		4C5CA71F28CFE46700BD8DF9 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D84A8C2ADC3A1791FB50F441 /* Pods-EdgeTutorialApp.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -415,7 +390,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -431,7 +406,6 @@
 		};
 		4C5CA72028CFE46700BD8DF9 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 018C2BEC1EA1107273FE4C9D /* Pods-EdgeTutorialApp.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = "$(inherited)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -446,7 +420,7 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = NO;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = NO;
 				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -482,6 +456,87 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		5EFEB11B55AF34776E1B0CCA /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-core-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		351BC157D204647E85549F43 /* XCRemoteSwiftPackageReference "aepsdk-edge-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-edge-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		5CD3E8AFE0E739A8924935B5 /* XCRemoteSwiftPackageReference "aepsdk-edgeconsent-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-edgeconsent-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		F4AE1E8EA032A4F7A2C67463 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-edgeidentity-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+		02A7A4AC2C29884D2C2FAB79 /* XCRemoteSwiftPackageReference "aepsdk-assurance-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adobe/aepsdk-assurance-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		DD88F6496A649CFBCB8B08CA /* AEPCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EFEB11B55AF34776E1B0CCA /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPCore;
+		};
+		8F81144CA7AA714F348191C9 /* AEPLifecycle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EFEB11B55AF34776E1B0CCA /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPLifecycle;
+		};
+		22692135166D84471B9DED21 /* AEPServices */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5EFEB11B55AF34776E1B0CCA /* XCRemoteSwiftPackageReference "aepsdk-core-ios" */;
+			productName = AEPServices;
+		};
+		185D61AB18E9E02C302DBD83 /* AEPEdge */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 351BC157D204647E85549F43 /* XCRemoteSwiftPackageReference "aepsdk-edge-ios" */;
+			productName = AEPEdge;
+		};
+		58934F3DC5F566F332A9D833 /* AEPEdgeConsent */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 5CD3E8AFE0E739A8924935B5 /* XCRemoteSwiftPackageReference "aepsdk-edgeconsent-ios" */;
+			productName = AEPEdgeConsent;
+		};
+		F6807EE6A29F6C2EE3129671 /* AEPEdgeIdentity */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F4AE1E8EA032A4F7A2C67463 /* XCRemoteSwiftPackageReference "aepsdk-edgeidentity-ios" */;
+			productName = AEPEdgeIdentity;
+		};
+		234FE71A9C61F445401960B0 /* AEPAssurance */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 02A7A4AC2C29884D2C2FAB79 /* XCRemoteSwiftPackageReference "aepsdk-assurance-ios" */;
+			productName = AEPAssurance;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4C5CA70828CFE46700BD8DF9 /* Project object */;
 }

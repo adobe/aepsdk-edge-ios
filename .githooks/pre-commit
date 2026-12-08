@@ -1,9 +1,10 @@
 #!/bin/bash
-SWIFTLINT=./Pods/SwiftLint/swiftlint
+export PATH="$PATH:/opt/homebrew/bin"
+SWIFTLINT=swiftlint
 CONFIG=.swiftlint.yml
 
 if ! command -v "${SWIFTLINT}" &> /dev/null; then
-	echo "${SWIFTLINT} is not installed. Please run 'make install-swiftlint'."
+	echo "warning: SwiftLint not installed"
 	exit 0
 fi
 

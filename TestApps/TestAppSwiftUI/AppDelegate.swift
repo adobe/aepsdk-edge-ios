@@ -12,7 +12,6 @@
 
 import AEPCore
 import AEPEdge
-import AEPEdgeConsent
 import AEPEdgeIdentity
 import Compression
 import UIKit
@@ -30,7 +29,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Override point for customization after application launch.
         MobileCore.setLogLevel(.trace)
         MobileCore.configureWith(appId: LAUNCH_ENVIRONMENT_FILE_ID)
-        var extensions: [NSObject.Type] = [Edge.self, Identity.self, Consent.self]
+        var extensions: [NSObject.Type] = [Edge.self, Identity.self]
 
         // MARK: TODO remove this once Assurance has tvOS support.
         #if os(iOS)

@@ -54,17 +54,17 @@ on:
       ios-device-names:
         description: |
           The iOS device names to use for testing. Must be formatted as a valid JSON array string.
-          Example: '["iPhone 15", "iPhone 15 Pro"]'
+          Example: '["iPhone 18", "iPhone 18 Pro"]'
             - Notice the use of single quotes to wrap the JSON array string, and double quotes for each array element.
         type: string
-        default: '["iPhone 15"]'
+        default: '["iPhone 18 Pro"]'
       ios-versions:
         description: |
           The iOS versions to use for testing. Must be formatted as a valid JSON array string.
-          Example: '["18.0", "18.1"]'
+          Example: '["27.0", "27.2"]'
             - Notice the use of single quotes to wrap the JSON array string, and double quotes for each array element.
         type: string
-        default: '["18.0"]'
+        default: '["27.0"]'
           
 
 run-name: ${{ inputs.id }}

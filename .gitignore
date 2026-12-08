@@ -58,17 +58,6 @@ playground.xcworkspace
 
 .build/
 
-# CocoaPods
-#
-# We recommend against adding the Pods directory to your .gitignore. However
-# you should judge for yourself, the pros and cons are mentioned at:
-# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
-#
-# Pods/
-#
-# Add this line if you want to avoid checking in source code from the Xcode workspace
-# *.xcworkspace
-
 # Carthage
 #
 # Add this line if you want to avoid checking in source code from Carthage dependencies.
@@ -92,10 +81,13 @@ fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
 
-## Cocoapods
-Pods/
+## Prebuilt core XCFrameworks downloaded by `make setup-deps`
+.deps/
 
-## Bundler
-.bundle/
-vendor/
 
+## A library must not pin its consumers; projects keep their own Package.resolved
+/Package.resolved
+
+## Temporary packages created by Script/test-SPM.sh and Script/test-swift6-consumer.sh
+/TestProject/
+/Swift6Consumer/
